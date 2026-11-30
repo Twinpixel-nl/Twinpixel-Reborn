@@ -2,7 +2,7 @@
   "version": 1,
   "slug": "404-pagina-verbeteren-zakelijke-website",
   "title": "404-pagina verbeteren voor je zakelijke website",
-  "status": "waiting_for_publish",
+  "status": "sent_to_automation",
   "publishAt": null,
   "articleUrl": "https://twinpixel.nl/insights/404-pagina-verbeteren-zakelijke-website",
   "imageUrl": "/uploads/agent/404-pagina-verbeteren-zakelijke-website.png",
@@ -15,5 +15,6 @@
   },
   "visualBrief": "Vierkante, sobere redactionele foto van een laptop op een rustig bureau. Op het scherm staat een abstracte, niet-leesbare foutpagina met eenvoudige blokken en een subtiele terugpijl; geen zichtbare tekst, logo's of herkenbare merken. Naast de laptop ligt een klein notitieboek met een handgetekend routeschema. Zacht daglicht, neutrale grijs-blauwe tinten, geen personen in beeld.",
   "createdAt": "2026-11-30T07:02:11.147Z",
-  "createdBy": "TwinPixel content autopilot"
+  "createdBy": "TwinPixel content autopilot",
+  "dispatchedAt": "2026-11-30T07:15:31.379Z"
 }
