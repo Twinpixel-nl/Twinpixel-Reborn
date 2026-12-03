@@ -68,7 +68,7 @@ const icons: Record<string, string> = {
           <!-- 2. GEBRUIK HIER DE IMAGE COMPONENT -->
           <Image 
             src={c.image} 
-            alt={c.title} 
+            alt={c.imageAlt ?? c.title}
             width={1200} 
             height={750} 
             class="detail-img"
@@ -130,7 +130,7 @@ const icons: Record<string, string> = {
 
         <div class="glass-card info-card">
           <div class="info-row"><span>Klant</span> {c.client}</div>
-          <div class="info-row"><span>Jaar</span> {c.year}</div>
+          {c.year && <div class="info-row"><span>Jaar</span> {c.year}</div>}
           <div class="info-row tags-row">
             {c.tags.map(tag => <span class="mini-tag">{tag}</span>)}
           </div>

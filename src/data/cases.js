@@ -11,8 +11,113 @@ import staalImg from '../assets/cases/dewetvanstaal.webp';
 import nullImg from '../assets/cases/svnull.webp';
 import benneImg from '../assets/cases/debennekamer.webp';
 import voet4uImg from '../assets/cases/voet4u.webp';
+import heldenzorgImg from '../assets/cases/heldenzorg.jpg';
+import wurToolsImg from '../assets/cases/wur-hr-tools.svg';
+import meursImg from '../assets/cases/meurs-metaaldesign.webp';
+import globoImg from '../assets/cases/globoplantes.jpg';
 
+// Add new projects at the top: the overview follows this editorial order.
+// Keep unlisted projects out of previews while preserving their detail URLs.
 export const cases = [
+  {
+    slug: "heldenzorg",
+    title: "HeldenZorg",
+    website: "https://heldenzorg.nl/",
+    description: "Een heldere website voor praktische teamtraining in de zorg.",
+    previewChallenge: "Het trainingsaanbod begrijpelijk presenteren aan zorgteams, leidinggevenden en opleiders.",
+    previewResult: "Een herkenbare website met trainingen, ervaringen, inspiratie en een directe route naar contact.",
+    extra: "HeldenZorg helpt zorgprofessionals beter samen te werken. De website brengt de aanpak, het trainingsaanbod en het verhaal van oprichter Laura van Haaften samen. Bezoekers kunnen vanuit hun eigen rol ontdekken wat HeldenZorg biedt en een kennismaking aanvragen.",
+    challenge: "De praktische aanpak van HeldenZorg vertalen naar een duidelijke online presentatie, waarin verschillende doelgroepen snel relevante informatie vinden.",
+    tags: ["Web Design", "Zorg", "Contentbeheer"],
+    image: heldenzorgImg,
+    imageAlt: "Homepage van HeldenZorg met het aanbod voor teamtraining in de zorg",
+    featured: true,
+    accent: "#60cbb0",
+    client: "HeldenZorg",
+    stats: [
+      { label: "Platform", value: "Astro", icon: "plus" },
+      { label: "Contentbeheer", value: "Decap CMS", icon: "chart" },
+    ],
+    overview: [
+      { title: "Een duidelijke route", desc: "Pagina’s voor de aanpak, trainingen, doelgroepen en oprichter helpen bezoekers het aanbod te verkennen en contact op te nemen." },
+      { title: "Ruimte voor kennisdeling", desc: "Een inspiratiegedeelte met artikelpagina’s en contentbeheer maakt het mogelijk om nieuwe verhalen en inzichten toe te voegen." },
+    ],
+    outcome: "Een samenhangende website die de teamtrainingen presenteert en bezoekers begeleidt naar een kennismaking.",
+  },
+  {
+    slug: "wur-hr-tools",
+    title: "WUR HR-tools",
+    description: "Drie interactieve tools voor vitaliteitspact, ketenbepaling en verlofrechten.",
+    previewChallenge: "HR-regelingen vertalen naar begrijpelijke invoervelden en overzichtelijke uitkomsten.",
+    previewResult: "Drie tools voor inzicht in het vitaliteitspact, tijdelijke contracten en verlofrechten bij urenwijziging.",
+    extra: "Naast de Optare-tool ontwikkelden we voor Wageningen University & Research tools voor drie andere HR-vraagstukken. Elke tool heeft een afgebakende taak: scenario’s voor het vitaliteitspact vergelijken, contractperiodes controleren of verlofuren berekenen bij een wijziging in arbeidsomvang.",
+    challenge: "Verschillende regelingen voor WU en WR omzetten naar een interface waarin de gebruiker relevante gegevens kan invullen en de uitkomst met toelichting terugziet.",
+    tags: ["Webapps", "HR", "Maatwerk"],
+    image: wurToolsImg,
+    imageAlt: "Overzicht van de drie WUR-tools: vitaliteitspact, ketenbepaling en verlofrechten",
+    featured: true,
+    accent: "#60b87c",
+    client: "Wageningen University & Research",
+    stats: [
+      { label: "Tools", value: "3", icon: "plus" },
+      { label: "Talen", value: "NL / EN", icon: "users" },
+    ],
+    overview: [
+      { title: "Vitaliteitspact", desc: "Een simulatietool die op basis van contracttype en invoer de gevolgen voor werkweek en bruto inkomen inzichtelijk maakt." },
+      { title: "Ketenbepaling", desc: "Een tool om tijdelijke contractperiodes in te voeren, de contractketen te controleren en gebruikte parameters te bekijken." },
+      { title: "Verlofrechten bij urenwijziging", desc: "Een berekening van verlofuren op basis van contracttype, periodes, betaaluren en werkuren." },
+    ],
+    outcome: "Drie gerichte hulpmiddelen die HR-vragen inzichtelijk maken met invoervelden, berekeningen en toelichting bij de uitkomsten.",
+  },
+  {
+    slug: "meurs-metaaldesign",
+    title: "Meurs Metaaldesign",
+    description: "Een visueel portfolio voor metalen maatwerk voor huis en tuin.",
+    previewChallenge: "Het maatwerk en het verhaal van de maker zichtbaar maken voor particuliere opdrachtgevers.",
+    previewResult: "Een portfolio met projectfotografie, productcategorieën en een korte route naar een aanvraag.",
+    extra: "Onder de naam Meurs Metaaldesign maakt Harvey Meurs metalen maatwerk voor particulieren. De website laat voorbeelden zien van pergola’s, plantenbakken, meubels en buitenkeukens, met aandacht voor materiaal, detail en de maker achter het werk.",
+    challenge: "De verscheidenheid aan maatwerk overzichtelijk presenteren en bezoekers helpen om van een voorbeeldproject naar een eigen idee te gaan.",
+    tags: ["Web Design", "Portfolio", "Maatwerk"],
+    image: meursImg,
+    imageAlt: "Stalen pergola uit het portfolio op de website van Meurs Metaaldesign",
+    featured: true,
+    accent: "#f49b5c",
+    client: "Meurs Metaaldesign",
+    stats: [
+      { label: "Focus", value: "Projectfotografie", icon: "chart" },
+      { label: "Platform", value: "Astro", icon: "plus" },
+    ],
+    overview: [
+      { title: "Werk in beeld", desc: "Projectfoto’s en galerijen tonen het totaalbeeld én de details van het maatwerk." },
+      { title: "Van inspiratie naar contact", desc: "Categorieën voor verschillende toepassingen en een persoonlijk verhaal over Harvey begeleiden bezoekers naar een aanvraag." },
+    ],
+    outcome: "Een portfolio waarin het gerealiseerde werk centraal staat en bezoekers aanknopingspunten vinden voor hun eigen maatwerkproject.",
+  },
+  {
+    slug: "globoplantes",
+    title: "Glob’O’Plantes",
+    website: "https://globoplantes.nl/",
+    description: "Een meertalige website voor plantenexport naar professionele klanten in Europa.",
+    previewChallenge: "Het aanbod en de persoonlijke werkwijze toegankelijk maken voor klanten in verschillende landen.",
+    previewResult: "Een website in vier talen met diensten, contactinformatie en een link naar de bestaande webshop.",
+    extra: "Glob’O’Plantes levert kamer- en tuinplanten aan professionele klanten in Europa, met Frankrijk als belangrijkste markt. De website presenteert de lijnauto, directe handel en online bestelomgeving in het Nederlands, Frans, Engels en Duits.",
+    challenge: "De dienstverlening in meerdere talen consistent presenteren en zowel nieuwe als bestaande klanten naar het juiste contactpunt of de webshop begeleiden.",
+    tags: ["Web Design", "Meertalig", "B2B"],
+    image: globoImg,
+    imageAlt: "Homepage van de meertalige website van Glob’O’Plantes",
+    featured: false,
+    accent: "#c4d361",
+    client: "Glob’O’Plantes",
+    stats: [
+      { label: "Talen", value: "4", icon: "users" },
+      { label: "Doelgroep", value: "B2B", icon: "chart" },
+    ],
+    overview: [
+      { title: "Vier taalversies", desc: "Gedeelde pagina-opbouw en vertalingen houden de informatie herkenbaar in het Nederlands, Frans, Engels en Duits." },
+      { title: "Diensten en bestellen", desc: "Het dienstenoverzicht legt de werkwijze uit. Duidelijke links verwijzen naar contact en de bestaande Freshportal-webshop." },
+    ],
+    outcome: "Een meertalige presentatie van het bedrijf, met duidelijke routes voor kennismaken en bestellen via de bestaande webshop.",
+  },
   {
     slug: "by-britt-nails",
     previewChallenge: "Prijzen en werkvoorbeelden op één herkenbare plek tonen.",
