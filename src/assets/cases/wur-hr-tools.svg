@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#edf3ed"/>
+  <path d="M0 0h1200v18H0z" fill="#28733d"/>
+  <text x="80" y="125" fill="#28733d" font-family="Arial,sans-serif" font-size="26" letter-spacing="3">WAGENINGEN UNIVERSITY &amp; RESEARCH</text>
+  <text x="80" y="218" fill="#193c29" font-family="Arial,sans-serif" font-size="64" font-weight="700">Van HR-vraag naar inzicht</text>
+  <text x="80" y="275" fill="#4c6557" font-family="Arial,sans-serif" font-size="28">Drie tools voor dagelijkse personeelsvragen</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="80" y="345" width="1040" height="96" rx="16" fill="white"/>
+    <circle cx="128" cy="393" r="13" fill="#28733d"/>
+    <text x="168" y="404" font-size="32" fill="#193c29">Vitaliteitspact</text>
+    <text x="625" y="402" font-size="24" fill="#4c6557">Werkweek en inkomen vergelijken</text>
+    <rect x="80" y="463" width="1040" height="96" rx="16" fill="white"/>
+    <circle cx="128" cy="511" r="13" fill="#28733d"/>
+    <text x="168" y="522" font-size="32" fill="#193c29">Ketenbepaling</text>
+    <text x="625" y="520" font-size="24" fill="#4c6557">Tijdelijke contracten in beeld</text>
+    <rect x="80" y="581" width="1040" height="96" rx="16" fill="white"/>
+    <circle cx="128" cy="629" r="13" fill="#28733d"/>
+    <text x="168" y="640" font-size="32" fill="#193c29">Verlofrechten</text>
+    <text x="625" y="638" font-size="24" fill="#4c6557">Inzicht bij een urenwijziging</text>
+  </g>
+</svg>
