@@ -2,7 +2,7 @@
   "version": 1,
   "slug": "b2b-case-study-pagina-opbouwen",
   "title": "Een B2B-case study pagina opbouwen die vertrouwen wekt",
-  "status": "waiting_for_publish",
+  "status": "sent_to_automation",
   "publishAt": null,
   "articleUrl": "https://twinpixel.nl/insights/b2b-case-study-pagina-opbouwen",
   "imageUrl": "/uploads/agent/b2b-case-study-pagina-opbouwen.png",
@@ -15,5 +15,6 @@
   },
   "visualBrief": "Vierkante, rustige redactionele foto van een modern bureau van bovenaf. Een open laptop toont een abstracte zakelijke webpagina met neutrale contentblokken en grafische vormen, daarnaast liggen een notitieboek met eenvoudige wireframe-schetsen, een pen en een tablet. Natuurlijk daglicht, warme grijs- en zandtinten met subtiele donkerblauwe accenten. Geen leesbare tekst, geen logo’s, geen herkenbare personen.",
   "createdAt": "2026-12-07T07:02:10.026Z",
-  "createdBy": "TwinPixel content autopilot"
+  "createdBy": "TwinPixel content autopilot",
+  "dispatchedAt": "2026-12-07T07:15:32.515Z"
 }
