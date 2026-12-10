@@ -49,18 +49,12 @@ const company = {
             <div class="card-head">
               <h2 class="h2">Vraag een kennismaking aan</h2>
               <p class="muted">We bespreken je doelen, wensen en planning. Daarna bepalen we samen welke aanpak past. Je hoeft nog geen compleet projectplan te hebben.</p>
-
-              {Astro.url.searchParams.get("success") === "1" && (
-                <div class="success-box" role="status">
-                  <p>Bericht ontvangen! We nemen snel contact met je op.</p>
-                </div>
-              )}
             </div>
 
             <form
               name="contact"
               method="POST"
-              action="/contact?success=1#aanvraag"
+              action="/contact/bedankt/"
               data-netlify="true"
               data-netlify-honeypot="bot-field"
               class="contact-form"
@@ -553,13 +547,8 @@ const company = {
       width: 100%;
     }
 
-    .success-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(47, 137, 255, 0.12);
-      border: 1px solid rgba(47, 137, 255, 0.28);
-      color: #dbeafe;
+    #aanvraag {
+      scroll-margin-top: 6rem;
     }
 
     @media (max-width: 1024px) {

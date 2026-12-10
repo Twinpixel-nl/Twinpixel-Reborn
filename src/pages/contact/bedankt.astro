@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+---
+
+<BaseLayout title="Aanvraag ontvangen" description="TwinPixel heeft je aanvraag ontvangen." noindex>
+  <div class="confirmation">
+    <h1>Bedankt voor je aanvraag</h1>
+    <p>Twan of Emma reageert binnen één werkdag om een kennismaking af te stemmen.</p>
+    <Button href="/cases/" label="Bekijk ons werk" />
+  </div>
+</BaseLayout>
+
+<style>
+  .confirmation {
+    width: min(680px, calc(100% - 2rem));
+    margin-inline: auto;
+    padding-block: clamp(8rem, 18vw, 13rem) 6rem;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.75rem);
+    line-height: 1.1;
+  }
+
+  p {
+    margin-block: 1rem 1.5rem;
+  }
+</style>

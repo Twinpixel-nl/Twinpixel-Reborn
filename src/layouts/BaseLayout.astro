@@ -118,8 +118,12 @@ const organizationSchema = {
     <meta property="og:type" content={type} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:image" content={ogImageAbs} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {ogImage === "/og.png" && (
+      <>
+        <meta property="og:image:width" content="4535" />
+        <meta property="og:image:height" content="2381" />
+      </>
+    )}
     <meta property="og:image:alt" content={fullTitle} />
 
     {type === "article" && publishedISO && (

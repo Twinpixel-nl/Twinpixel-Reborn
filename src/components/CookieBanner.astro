@@ -20,6 +20,7 @@ const GA_ID = "G-Y0TE68DKL1";
 
 <script is:inline define:vars={{ GA_ID }}>
   const CONSENT_KEY = "tp_cookie_consent";
+  const PENDING_LEAD_KEY = "tp_contact_pending";
 
   function loadAnalytics() {
     if (window.__analyticsLoaded) return;
@@ -59,14 +60,10 @@ const GA_ID = "G-Y0TE68DKL1";
   }
 
   function trackCurrentPageLead() {
-    const params = new URLSearchParams(window.location.search);
-    const contactPath = window.location.pathname.replace(/\/+$/, "") || "/";
-    if (contactPath !== "/contact" || params.get("success") !== "1") return;
-
-    const sessionKey = "tp_contact_lead_tracked";
-    if (sessionStorage.getItem(sessionKey)) return;
-    trackEvent("generate_lead", { form_name: "contact" });
-    sessionStorage.setItem(sessionKey, "1");
+    const path = window.location.pathname.replace(/\/+$/, "");
+    if (path !== "/contact/bedankt" || !sessionStorage.getItem(PENDING_LEAD_KEY)) return;
+    sessionStorage.removeItem(PENDING_LEAD_KEY);
+    trackEvent("generate_lead", { page_path: "/contact/", form_name: "contact" });
   }
 
   function showBanner() {
@@ -106,6 +103,11 @@ const GA_ID = "G-Y0TE68DKL1";
       hideBanner();
     });
 
+    const contactForm = document.querySelector('form[name="contact"]');
+    contactForm?.addEventListener("submit", () => {
+      if (getConsent() === "accepted") sessionStorage.setItem(PENDING_LEAD_KEY, "1");
+    });
+
     document.addEventListener("click", (event) => {
       const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
       if (!link) return;
@@ -115,7 +117,7 @@ const GA_ID = "G-Y0TE68DKL1";
         trackEvent("contact_email_click");
       } else if (href.includes("wa.me") || href.includes("whatsapp")) {
         trackEvent("contact_whatsapp_click");
-      } else if (href === "/contact" || href === "/contact/") {
+      } else if (/^\/contact\/?(?:[?#]|$)/.test(href)) {
         trackEvent("cta_contact_click", { destination: "/contact/" });
       }
     });

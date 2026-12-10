@@ -1,54 +1,25 @@
 ---
 title: Wat kost een website laten maken in Wageningen?
-seoTitle: "Wat kost een website in Wageningen? | TwinPixel"
-seoDescription: "Bekijk wat een professionele website in Wageningen kost, welke keuzes de prijs bepalen en wanneer een template of maatwerk de verstandigste investering is."
+seoTitle: "Websitekosten in Wageningen | Prijzen en uitleg | TwinPixel"
+seoDescription: "Een bedrijfswebsite bij TwinPixel kost €1.450 tot €2.750 excl. btw. Lees wat inbegrepen is en hoe pagina’s, inhoud en koppelingen de prijs bepalen."
 primaryKeyword: "kosten website laten maken Wageningen"
 searchIntent: "commercieel"
-description: Wat kost een website in Wageningen? Ontdek realistische prijzen,
-  verschillen tussen template en maatwerk en wat nodig is voor een website die
-  aanvragen oplevert.
+description: Bekijk wat een bedrijfswebsite bij TwinPixel kost, wat je voor die
+  prijs krijgt en welke keuzes invloed hebben op je budget.
 date: 2026-03-03
+updated: 2026-12-10
 draft: false
 image:
   src: /uploads/logan-voss-gwe5z4zynrg-unsplash.jpg
 category: Webdesign
 ---
-## Intro
+## Wat kost een bedrijfswebsite bij TwinPixel?
 
-Als ondernemer in Wageningen wil je weten waar je aan toe bent.
+Bij TwinPixel in Wageningen kost een Website Launch-traject meestal **€1.450 tot €2.750 excl. btw**. Daarvoor krijg je ontwerp en ontwikkeling, een technische SEO-basis en een duidelijke route voor bezoekers die een aanvraag willen doen.
 
-Maar als je zoekt op **“wat kost een website laten maken”**, krijg je bedragen van **€500 tot €20.000**.\
-Dat helpt niet.
+Voor een platform, maatwerktool of website met koppelingen ligt de indicatie tussen **€2.500 en €6.000 excl. btw**. De uiteindelijke prijs hangt af van het aantal pagina’s, de inhoud en de functies die je nodig hebt.
 
-In dit artikel leggen we concreet uit:
-
-* wat een website in Wageningen gemiddeld kost
-* waar prijsverschillen vandaan komen
-* wat je écht nodig hebt als lokaal MKB
-* waar je op moet letten bij een webdesign bureau
-
-- - -
-
-## Wat kost een website in Wageningen gemiddeld?
-
-Voor MKB in Wageningen ligt de prijs meestal tussen:
-
-### **€2.000 – €6.000**
-
-Dat is meestal voor:
-
-* 5–10 pagina’s
-* professioneel design
-* mobiel geoptimaliseerd
-* snelle laadtijd
-* basis SEO-structuur
-* contactformulier
-
-Alles daaronder is vaak:
-
-* templatewerk
-* beperkte strategie
-* weinig conversiefocus
+[Bekijk de pakketten en wat je per traject krijgt](/website-laten-maken-wageningen/#kosten).
 
 - - -
 
@@ -70,7 +41,7 @@ Een template-site kost minder, maar:
 
 * lijkt op 100 andere sites
 * heeft beperkte flexibiliteit
-* scoort vaak slechter in Google
+* kan extra werk vragen als je de techniek of paginastructuur wilt aanpassen
 
 Maatwerk is duurder, maar meestal:
 
@@ -124,26 +95,14 @@ Vraag ook: **“wat levert het op?”**
 
 ## Tot slot
 
-De kosten hangen af van ambitie.
+**Benieuwd wat jouw website kost?** Vertel ons wat je wilt bereiken en welke functies je nodig hebt. We denken mee over de omvang en geven je een inschatting.
 
-Wil je:
-
-* alleen online staan?
-* of online groeien?
-
-Voor serieus MKB ligt een realistisch budget vaak tussen **€2.000 en €6.000**.
-
-Investeer je in strategie, structuur en SEO, dan betaalt een website zich vaak binnen een paar maanden terug.
-
-**Benieuwd wat een website in Wageningen voor jou zou kosten?**\
-We maken graag een heldere inschatting op basis van je doelen.
-
-👉 **Neem contact op:** [Contact](https://twinpixel.nl/contact/)
+[Vraag een kennismaking aan](/contact/#aanvraag).
 
 - - -
 
 ## Gerelateerd
 
-* [Website laten maken Wageningen](https://twinpixel.nl/website-laten-maken-wageningen/)
+* [Website laten maken in Wageningen](/website-laten-maken-wageningen/)
 * [Bekijk cases](/cases/)
 * [Meer insights](/insights/)
