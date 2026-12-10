@@ -1,0 +1,140 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import TeamFoto from "../assets/person/zelfverzekerd.webp";
+
+const origin = new URL(Astro.site ?? Astro.url.origin).origin;
+const pageUrl = new URL("/website-laten-maken-enschede/", origin).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${pageUrl}#service`,
+  name: "Webdesign voor bedrijven in Enschede",
+  serviceType: "Webdesign en webontwikkeling",
+  provider: { "@id": `${origin}#organization` },
+  areaServed: { "@type": "City", name: "Enschede" },
+  url: pageUrl,
+};
+---
+
+<BaseLayout
+  title="Website laten maken in Enschede | TwinPixel"
+  description="Maatwerk webdesign voor ondernemers in Enschede. Vanaf €1.450 excl. btw, met snelle techniek en een SEO-basis. Maak kennis met Twan en Emma."
+  schema={schema}
+>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Website laten maken in Enschede</h1>
+        <p class="lead">
+          Wil je dat meer bezoekers van je website een offerte, adviesgesprek of afspraak aanvragen?
+          TwinPixel ontwerpt en bouwt maatwerkwebsites voor bedrijven in Enschede.
+          Je werkt rechtstreeks met Twan en Emma, van de eerste opzet tot de livegang.
+        </p>
+        <p class="price">Vanaf €1.450 excl. btw voor een bedrijfswebsite</p>
+        <div class="actions">
+          <Button href="/contact/#aanvraag" label="Vraag een kennismaking aan" />
+          <Button href="#projecten" variant="secondary" label="Bekijk ons werk" />
+        </div>
+      </div>
+      <Image
+        src={TeamFoto}
+        alt="Twan en Emma van TwinPixel"
+        class="team-photo"
+        widths={[460, 700, 960]}
+        sizes="(max-width: 760px) calc(100vw - 32px), 440px"
+        format="webp"
+        quality={75}
+        priority
+      />
+    </div>
+  </header>
+
+  <section class="section container" aria-labelledby="aanpak">
+    <h2 id="aanpak">Wat moet je website opleveren?</h2>
+    <p>
+      Voor een dienstverlener kan dat een kennismaking zijn. Voor een vakbedrijf helpt het als klanten
+      snel voorbeelden zien en een offerte kunnen aanvragen. We beginnen met die taak en bepalen
+      vervolgens welke pagina’s, teksten en functies je nodig hebt.
+    </p>
+    <ul class="service-list">
+      <li><strong>Nieuwe website.</strong> Een helder aanbod, een ontwerp dat bij je bedrijf past en een contactroute die ook op mobiel werkt.</li>
+      <li><strong>Een bestaande site vernieuwen.</strong> We bekijken welke inhoud en URL’s je wilt behouden en waar bezoekers nu afhaken.</li>
+      <li><strong>Technische SEO.</strong> We letten op laadsnelheid, interne links, paginatitels en welke pagina’s Google kan indexeren.</li>
+    </ul>
+    <a class="text-link" href="/expertise/website-launch/">Bekijk wat bij een websiteproject hoort</a>
+  </section>
+
+  <section class="section container projects" id="projecten" aria-labelledby="projecten-titel">
+    <h2 id="projecten-titel">Twee websites die we hebben gebouwd</h2>
+    <div class="project-grid">
+      <article>
+        <h3><a class="text-link" href="/cases/heldenzorg/">HeldenZorg</a></h3>
+        <p>Een website waarop zorgorganisaties trainingen kunnen vinden en direct een kennismaking kunnen aanvragen.</p>
+      </article>
+      <article>
+        <h3><a class="text-link" href="/cases/meurs-metaaldesign/">Meurs Metaaldesign</a></h3>
+        <p>Een portfolio dat metalen maatwerk in beeld brengt en bezoekers helpt hun eigen project te bespreken.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="kennismaken">
+    <div class="next-step">
+      <div>
+        <h2 id="kennismaken">Kennismaken over je website</h2>
+        <p>
+          TwinPixel is gevestigd in Wageningen. We studeren in Enschede en zijn er regelmatig.
+          Een kennismaking kan online. Spreek je liever in Enschede af, geef dat dan aan in je aanvraag.
+          Vertel kort wat je wilt bereiken en deel je huidige website als je die al hebt.
+        </p>
+      </div>
+      <Button href="/contact/#aanvraag" label="Bespreek je website" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .container { width: min(1100px, calc(100% - 2rem)); margin-inline: auto; }
+  .hero {
+    padding-block: clamp(8rem, 15vw, 11rem) clamp(2.5rem, 7vw, 5rem);
+    background: radial-gradient(ellipse at 82% 0%, rgb(47 137 255 / 22%), transparent 62%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(1.75rem, 5vw, 4rem); }
+  h1 { font-size: clamp(2.35rem, 5.3vw, 4.5rem); line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
+  h2 { font-size: clamp(1.65rem, 3.2vw, 2.4rem); line-height: 1.18; letter-spacing: -.025em; }
+  h3 { font-size: 1.2rem; }
+  p, li { color: var(--muted); line-height: 1.65; }
+  p { max-width: 66ch; margin-top: .75rem; }
+  strong, .price { color: #fff; }
+  .lead { font-size: 1.1rem; margin-top: 1.25rem; }
+  .price { margin-top: 1rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  .team-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 1.25rem;
+  }
+  .section { padding-block: clamp(1.75rem, 5vw, 3.5rem); }
+  .service-list { padding-inline-start: 1.2rem; margin-block: 1rem; max-width: 66ch; }
+  .service-list li + li { margin-top: .55rem; }
+  .text-link { color: #8ebfff; text-decoration: underline; text-underline-offset: .2em; }
+  .projects { scroll-margin-top: 5rem; }
+  .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.25rem; }
+  .project-grid article, .next-step {
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    background: rgb(255 255 255 / 4%);
+  }
+  .next-step { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+  .next-step :global(.btn) { flex-shrink: 0; }
+  @media (max-width: 760px) {
+    .hero-grid, .project-grid { grid-template-columns: 1fr; }
+    .next-step { flex-direction: column; align-items: start; }
+  }
+</style>
