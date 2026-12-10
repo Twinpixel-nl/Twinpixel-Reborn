@@ -13,7 +13,7 @@ import { Image } from "astro:assets";
 <nav class="desktop-menu" aria-label="Main navigation">
   <a href="/" class={Astro.url.pathname === '/' ? 'active' : ''}>Home</a>
   <a href="/expertise" class={Astro.url.pathname.startsWith('/expertise') ? 'active' : ''}>Expertise</a>
-  <a href="/cases" class={Astro.url.pathname.startsWith('/cases') ? 'active' : ''}>Cases</a>
+  <a href="/cases/" class={Astro.url.pathname.startsWith('/cases') ? 'active' : ''}>Cases</a>
   <a href="/insights" class={Astro.url.pathname.startsWith('/insights') ? 'active' : ''}>Insights</a>
   <a href="/over-ons" class={Astro.url.pathname === '/over-ons' ? 'active' : ''}>Over ons</a>
 </nav>
@@ -33,7 +33,7 @@ import { Image } from "astro:assets";
   <div class="mobile-menu-inner">
     <a href="/">Home</a>
     <a href="/expertise">Expertise</a>
-    <a href="/cases">Cases</a>
+    <a href="/cases/">Cases</a>
     <a href="/over-ons">Over ons</a>
     <a href="/contact">Contact</a>
   </div>
