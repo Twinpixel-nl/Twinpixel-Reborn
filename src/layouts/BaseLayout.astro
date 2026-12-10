@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import CookieBanner from "../components/CookieBanner.astro";
+import { socials } from "../data/socials";
 
 /**
  * BaseLayout: De technische fundering voor elke pagina.
@@ -34,12 +35,6 @@ const fullTitle = title.toLowerCase().includes(siteName.toLowerCase())
   : `${title} | ${siteName}`;
 
 const ogImageAbs = new URL(ogImage, origin).toString();
-
-const socials = {
-  facebook: "https://www.facebook.com/people/Twinpixel/61574036669497/",
-  instagram: "https://www.instagram.com/twinpixel.nl/",
-  linkedin: "https://www.linkedin.com/company/twinpixel/"
-};
 
 // Geo-coördinaten van je vestiging in Wageningen
 const geo = {
