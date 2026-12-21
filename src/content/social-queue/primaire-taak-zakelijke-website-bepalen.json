@@ -2,7 +2,7 @@
   "version": 1,
   "slug": "primaire-taak-zakelijke-website-bepalen",
   "title": "De primaire taak van je zakelijke website bepalen",
-  "status": "waiting_for_publish",
+  "status": "sent_to_automation",
   "publishAt": null,
   "articleUrl": "https://twinpixel.nl/insights/primaire-taak-zakelijke-website-bepalen",
   "imageUrl": "/uploads/agent/primaire-taak-zakelijke-website-bepalen.png",
@@ -15,5 +15,6 @@
   },
   "visualBrief": "Vierkante, sobere redactionele foto van een licht houten bureau van bovenaf. Neutrale handen rangschikken blanco papieren kaartjes en dunne verbindingslijnen tot één duidelijke route, met enkele kaartjes bewust opzij gelegd. Natuurlijk daglicht, rustige zand- en grijstinten, veel negatieve ruimte. Geen tekst, logo’s, schermen of herkenbare personen.",
   "createdAt": "2026-12-21T07:02:32.759Z",
-  "createdBy": "TwinPixel content autopilot"
+  "createdBy": "TwinPixel content autopilot",
+  "dispatchedAt": "2026-12-21T07:15:40.045Z"
 }
