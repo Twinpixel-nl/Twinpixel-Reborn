@@ -2,7 +2,7 @@
   "version": 1,
   "slug": "design-system-zakelijke-website",
   "title": "Een design system voor je zakelijke website opbouwen",
-  "status": "waiting_for_publish",
+  "status": "sent_to_automation",
   "publishAt": null,
   "articleUrl": "https://twinpixel.nl/insights/design-system-zakelijke-website",
   "imageUrl": "/uploads/agent/design-system-zakelijke-website.png",
@@ -15,5 +15,6 @@
   },
   "visualBrief": "Vierkante, sobere overheadfoto van een neutraal werkblad met geordende papieren wireframekaarten, kleine kleurstalen, een open laptop met abstracte interfacevlakken en een pen. Rustig daglicht, palet van gebroken wit, antraciet en gedempt blauwgroen. Geen leesbare tekst, logo’s, gezichten of herkenbare personen.",
   "createdAt": "2026-12-28T07:02:43.394Z",
-  "createdBy": "TwinPixel content autopilot"
+  "createdBy": "TwinPixel content autopilot",
+  "dispatchedAt": "2026-12-28T07:15:41.540Z"
 }
