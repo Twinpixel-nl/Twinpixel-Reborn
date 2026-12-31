@@ -9,7 +9,6 @@ import heldenzorgImg from "../assets/cases/heldenzorg.webp";
 import wurVitaliteitImg from "../assets/cases/wur-vitaliteit.webp";
 import zonnebergArnhemImg from "../assets/cases/zonneberg-arnhem.webp";
 import voet4uImg from "../assets/cases/voet4u.webp";
-import zonnebergSlotenmakerImg from "../assets/cases/zonneberg-slotenmaker.webp";
 import globoplantesImg from "../assets/cases/globoplantes.webp";
 import wurOuderschapsverlofImg from "../assets/cases/wur-ouderschapsverlof.webp";
 import debennekamerImg from "../assets/cases/debennekamer.webp";
@@ -175,32 +174,19 @@ export const cases = [
   },
   {
     slug: "zonneberg-slotenmaker",
-    title: "Zonneberg Slotenmaker",
-    seoTitle: "Websites voor Zonneberg in Wageningen en Arnhem",
-    metaDescription: "Voor Zonneberg bouwde TwinPixel twee regionale websites. Bekijk hoe klanten in Wageningen en Arnhem de juiste dienst en het lokale telefoonnummer vinden.",
-    description: "Twee regionale websites voor wie een slotenmaker zoekt in Wageningen of Arnhem.",
+    title: "Slotenmaker Zonneberg",
+    seoTitle: "Website voor Slotenmaker Zonneberg in Arnhem",
+    metaDescription: "Bekijk hoe TwinPixel voor Slotenmaker Zonneberg in Arnhem een mobiele website maakte met een directe belknop, lokale diensten en duidelijke tarieven.",
+    description: "Een website voor spoedhulp en slotenservice in Arnhem en omgeving.",
     tags: "Webdesign · Lokale SEO",
-    types: [
-      "Websites"
-    ],
-    image: zonnebergSlotenmakerImg,
-    imageAlt: "Website van Zonneberg Slotenmaker met de belknop voor Wageningen en een overzicht van diensten",
-    color: "#91c9c4",
-    regions: [
-      {
-        label: "Wageningen",
-        url: "https://zonnebergslotenmaker.nl/",
-        image: zonnebergSlotenmakerImg
-      },
-      {
-        label: "Arnhem",
-        url: "https://slotenmakerzonneberg.nl/",
-        image: zonnebergArnhemImg
-      }
-    ],
-    question: "Wie buitengesloten is, wil meteen de juiste slotenmaker bellen. Wie een slot wil laten vervangen, wil eerst weten wat het werk inhoudt en welke tarieven gelden.",
-    approach: "We maakten voor Wageningen en Arnhem elk een eigen website met een regionaal telefoonnummer. Op beide sites krijgen de belknop en het werkgebied een prominente plek. Voor minder urgente vragen zijn er pagina’s per dienst.",
-    outcome: "Een bezoeker op een telefoon kan direct het nummer van de eigen regio bellen. Wie zich eerst wil oriënteren, vindt de diensten, plaatsen en tarieven op dezelfde site."
+    types: ["Websites"],
+    image: zonnebergArnhemImg,
+    imageAlt: "Homepage van Slotenmaker Zonneberg met de belknop voor Arnhem en een close-up van een deurslot",
+    color: "#e8c780",
+    website: "https://slotenmakerzonneberg.nl/",
+    question: "Wie in Arnhem voor een dichte deur staat, zoekt op de telefoon een slotenmaker die meteen bereikbaar is. Wie een slot wil laten vervangen, wil eerst weten wat het werk inhoudt en hoeveel het kost. Hoe help je beide bezoekers?",
+    approach: "We zetten de bereikbaarheid en het Arnhemse telefoonnummer bovenaan de pagina. De belknop is direct te gebruiken op een telefoon. In het menu kregen de diensten, het werkgebied en de tarieven een eigen plek.",
+    outcome: "Bij spoed kan iemand vanaf de homepage direct bellen. Voor een geplande klus kan een bezoeker eerst de dienst opzoeken, controleren of Zonneberg in de buurt werkt en de tarieven bekijken."
   },
   {
     slug: "jongerenraad-wageningen",
