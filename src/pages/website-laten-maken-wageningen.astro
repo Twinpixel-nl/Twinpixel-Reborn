@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: "Hoe lang duurt het bouwen van een website?",
-    a: "Meestal 3 tot 5 weken. Het tempo hangt vooral af van hoe snel feedback rondes lopen en of content al klaar ligt.",
+    a: "Meestal 3 tot 5 weken. Het tempo hangt vooral af van hoe snel feedbackrondes lopen en of content al klaar ligt.",
   },
   {
     q: "Kunnen jullie ook helpen met vindbaarheid (SEO)?",
@@ -77,21 +77,13 @@ const faqs = [
   },
 ];
 
-const origin = (Astro.site ?? Astro.url.origin).toString();
+const origin = new URL(Astro.site ?? Astro.url.origin).origin;
 const canonicalPath = "/website-laten-maken-wageningen/";
 const canonicalURL = new URL(canonicalPath, origin).toString();
-const orgId = `${origin}#organization`;
+const orgId = `${origin}/#organization`;
 const areaServed = business.area.map((name) => ({ "@type": "City", name }));
 
 const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: origin },
-      { "@type": "ListItem", position: 2, name: "Website laten maken in Wageningen", item: canonicalURL },
-    ],
-  },
   {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -106,7 +98,6 @@ const jsonLd = [
       priceCurrency: "EUR",
       lowPrice: "1450",
       highPrice: "2750",
-      offerCount: 1,
     },
   },
   {
@@ -125,6 +116,7 @@ const jsonLd = [
   title={page.title} 
   description={page.description}
   canonical={canonicalPath}
+  breadcrumb={page.h1}
   schema={jsonLd}
 >
   <div>
@@ -174,11 +166,12 @@ const jsonLd = [
       <div class="container">
         <h2 class="h2">Een professionele website voor je bedrijf in Wageningen</h2>
         <p class="lead small">
-          TwinPixel helpt ondernemers en organisaties die hun website serieus willen laten bijdragen aan groei.
-          Van positionering en structuur tot <a class="inline-link" href="/">webdesign in Wageningen</a>: iedere keuze moet vertrouwen opbouwen en de stap naar contact makkelijker maken.
+          Bij ons <a class="inline-link" href="/">webdesignbureau in Wageningen</a> werk je rechtstreeks met Twan en Emma.
+          We bespreken eerst wat iemand op je site moet kunnen doen, zoals een afspraak maken, een offerte aanvragen of informatie vinden.
         </p>
         <p class="text">
-          Of je nu een nieuwe website wilt laten maken of je huidige platform wilt professionaliseren: wij denken strategisch met je mee over positionering, conversie en techniek.
+          Voor de <a class="inline-link" href="/cases/jongerenraad-wageningen/">Jongerenraad Wageningen</a> maakten we een nieuwe huisstijl en website.
+          Voor <a class="inline-link" href="/cases/wur-hr-tools/">Wageningen University &amp; Research</a> bouwden we drie rekentools waarmee medewerkers hun HR-regelingen kunnen bekijken.
         </p>
         <div class="chips">
           {business.area.map((c) => <span class="chip">{c}</span>)}

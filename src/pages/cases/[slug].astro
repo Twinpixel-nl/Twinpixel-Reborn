@@ -13,6 +13,17 @@ export function getStaticPaths() {
 }
 
 const { c } = Astro.props;
+const isTool = c.slug.startsWith("wur-");
+const projectType = isTool ? "Webapplicatie" : "Webdesign";
+const summary = `${projectType} voor ${c.previewTitle ?? c.title}. ${c.previewResult ?? c.description}`;
+const caseSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: c.title,
+  description: summary,
+  url: new URL(`/cases/${c.slug}/`, Astro.site).href,
+  creator: { "@id": new URL("/#organization", Astro.site).href },
+};
 
 const icons: Record<string, string> = {
   plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
@@ -25,7 +36,12 @@ const icons: Record<string, string> = {
 };
 ---
 
-<BaseLayout title={`Twinpixel | ${c.title}`} description={c.description}>
+<BaseLayout
+  title={`${projectType} voor ${c.previewTitle ?? c.title}`}
+  description={summary}
+  breadcrumb={c.title}
+  schema={caseSchema}
+>
   
   <style is:global define:vars={{ projectAccent: c.accent }}>
     ::-webkit-scrollbar { width: 5px; }
@@ -47,7 +63,7 @@ const icons: Record<string, string> = {
   <section class="hero" style={`--accent:${c.accent};`}>
     <div class="container">
       <nav class="meta-nav">
-        <a href="/cases" class="mag">Projecten</a> / <span>{c.title}</span>
+        <a href="/cases/" class="mag">Projecten</a> / <span>{c.title}</span>
       </nav>
       <h1 class="h1">{c.title}</h1>
       <p class="lead">{c.description}</p>
@@ -71,6 +87,9 @@ const icons: Record<string, string> = {
             alt={c.imageAlt ?? c.title}
             width={1200} 
             height={750} 
+            widths={[400, 720, 960, 1200]}
+            sizes="(max-width: 1024px) calc(100vw - 48px), 740px"
+            fetchpriority="high"
             class="detail-img"
             loading="eager" 
           />
@@ -126,6 +145,9 @@ const icons: Record<string, string> = {
         <div class="glass-card outcome-card">
           <span class="label">Resultaat</span>
           <p>{c.outcome}</p>
+          <a class="service-link" href={isTool ? "/expertise/technical-build/" : "/expertise/website-launch/"}>
+            {isTool ? "Een webapp laten bouwen" : "Een website laten maken"} →
+          </a>
         </div>
 
         <div class="glass-card info-card">
@@ -195,6 +217,7 @@ const icons: Record<string, string> = {
   .content-sections { display: grid; gap: 60px; }
   .label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.2); font-weight: 600; margin-bottom: 16px; display: block; }
   .section-title { font-size: 26px; font-weight: 600; margin-bottom: 24px; }
+  .service-link { display: inline-block; margin-top: 1rem; color: var(--text); text-underline-offset: 4px; }
   .body-text { font-size: 17px; line-height: 1.8; color: rgba(255,255,255,0.55); }
 
   .story-card {

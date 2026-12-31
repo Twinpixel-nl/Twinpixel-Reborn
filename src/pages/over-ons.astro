@@ -11,7 +11,7 @@ import HeroFoto from "../assets/person/zelfverzekerd.webp";
 import EmmaFoto from "../assets/person/EmmaFoto.webp";
 import TwanFoto from "../assets/person/TwanFoto.webp";
 
-const siteUrl = "https://twinpixel.nl";
+const siteUrl = new URL(Astro.site ?? Astro.url.origin).origin;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -21,13 +21,14 @@ const siteUrl = "https://twinpixel.nl";
     set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "AboutPage",
+      url: `${siteUrl}/over-ons/`,
       mainEntity: {
-        "@id": `${siteUrl}#organization`,
+        "@id": `${siteUrl}/#organization`,
       },
     })}
   ></script>
 
-  <main class="page">
+  <div class="page">
     <!-- HERO -->
     <header class="hero-section">
       <div class="hero-content">
@@ -55,6 +56,9 @@ const siteUrl = "https://twinpixel.nl";
             alt="Twan en Emma van TwinPixel in Wageningen"
             width={1200}
             height={900}
+            widths={[400, 640, 960, 1200]}
+            sizes="(max-width: 1024px) 90vw, 520px"
+            fetchpriority="high"
             quality="high"
             loading="eager"
             class="hero-img-optimized"
@@ -90,9 +94,9 @@ const siteUrl = "https://twinpixel.nl";
   <p class="links">
     <a href="/website-laten-maken-wageningen/">Website laten maken Wageningen</a>
     <span aria-hidden="true"> · </span>
-    <a href="/expertise">Expertise</a>
+    <a href="/expertise/">Expertise</a>
     <span aria-hidden="true"> · </span>
-    <a href="/cases">Cases</a>
+    <a href="/cases/">Cases</a>
   </p>
 </div>
 
@@ -213,7 +217,7 @@ const siteUrl = "https://twinpixel.nl";
 </p>
 
     <div class="join-actions">
-      <a href="/werken-bij" class="join-link">Interesse om mee te bouwen?</a>
+      <a href="/werken-bij/" class="join-link">Interesse om mee te bouwen?</a>
     </div>
   </div>
 </section>
@@ -228,12 +232,12 @@ const siteUrl = "https://twinpixel.nl";
         </p>
 
         <div class="cta-actions">
-          <Button href="/contact" variant="primary" label="Vraag een kennismaking aan" />
-          <a class="cta-link" href="/cases">Bekijk cases</a>
+          <Button href="/contact/" variant="primary" label="Vraag een kennismaking aan" />
+          <a class="cta-link" href="/cases/">Bekijk cases</a>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 
   <style>
 .page {

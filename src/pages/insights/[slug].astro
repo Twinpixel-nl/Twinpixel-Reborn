@@ -9,6 +9,7 @@
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/Button.astro";
+import { insightImage } from "../../lib/insight-images";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -43,11 +44,14 @@ const calcReadingTime = () => {
 const readingTime = calcReadingTime();
 
 // URLs / SEO helpers
-const origin = (Astro.site ?? Astro.url.origin).toString();
-const pageUrl = new URL(Astro.url.pathname, origin).toString();
+const origin = new URL(Astro.site ?? Astro.url.origin).origin;
+const pageUrl = new URL(`/insights/${post.slug}/`, origin).href;
 
 // OG image: prefer data.ogImage, fallback naar hoofdafbeelding, anders generiek
-const ogImage = data.ogImage ?? data.image?.src ?? "/og.png";
+const image = await insightImage(data.image?.src);
+const ogImage = data.ogImage && data.ogImage !== data.image?.src
+  ? data.ogImage
+  : image?.social ?? data.image?.src ?? "/og.png";
 const ogImageAbs = new URL(ogImage, origin).toString();
 
 // Published/modified
@@ -71,37 +75,12 @@ const blogPostingSchema = {
   image: ogImageAbs,
   datePublished: publishedISO,
   dateModified: updatedISO,
-  author: { "@type": "Organization", name: "TwinPixel" },
-  publisher: {
-    "@type": "Organization",
-    name: "TwinPixel",
-    logo: { "@type": "ImageObject", url: `${origin}/logo.svg` },
-  },
+  author: { "@id": `${origin}/#organization` },
+  publisher: { "@id": `${origin}/#organization` },
+  inLanguage: "nl-NL",
   mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
 };
 
-// Breadcrumbs (optioneel maar sterk)
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Insights",
-      item: `${origin}/insights`,
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: data.title,
-      item: pageUrl,
-    },
-  ],
-};
-
-// Combine schemas (als array)
-const combinedSchema = [blogPostingSchema, breadcrumbSchema];
 ---
 
 <BaseLayout
@@ -116,18 +95,19 @@ const combinedSchema = [blogPostingSchema, breadcrumbSchema];
     section: data.category ?? "Insights",
     tags
   }}
-  schema={combinedSchema}
+  schema={blogPostingSchema}
+  breadcrumb={data.title}
 >
   <!-- Progress bar bovenin de pagina -->
   <div class="progress-container">
     <div class="progress-bar" id="myBar"></div>
   </div>
 
-  <main class="insight-article">
+  <div class="insight-article">
     <header class="container narrow article-header">
       <!-- Terugknop -->
       <div class="header-nav">
-        <a href="/insights" class="back-pill">
+        <a href="/insights/" class="back-pill">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
@@ -155,7 +135,12 @@ const combinedSchema = [blogPostingSchema, breadcrumbSchema];
         {data.image?.src && (
           <div class="main-image">
             <img
-              src={data.image.src}
+              src={image?.src ?? data.image.src}
+              srcset={image?.srcset}
+              sizes={image && "(max-width: 888px) calc(100vw - 48px), 840px"}
+              width={image?.width}
+              height={image?.height}
+              fetchpriority="high"
               alt={data.image.alt || data.title}
               loading="eager"
               decoding="async"
@@ -174,8 +159,8 @@ const combinedSchema = [blogPostingSchema, breadcrumbSchema];
             <h3>Resultaatgericht webdesign?</h3>
             <p>Laten we samen kijken hoe we deze inzichten kunnen vertalen naar groei voor jouw bedrijf.</p>
             <div class="cta-actions">
-              <Button href="/contact" variant="primary" label="Project starten" />
-              <Button href="/cases" variant="secondary" label="Bekijk cases" />
+              <Button href="/contact/" variant="primary" label="Project starten" />
+              <Button href="/cases/" variant="secondary" label="Bekijk cases" />
             </div>
           </div>
         </footer>
@@ -183,10 +168,10 @@ const combinedSchema = [blogPostingSchema, breadcrumbSchema];
 
       <!-- Subtiele link onderaan -->
       <div class="bottom-nav">
-        <a href="/insights" class="subtle-back">← Terug naar alle artikelen</a>
+        <a href="/insights/" class="subtle-back">← Terug naar alle artikelen</a>
       </div>
     </div>
-  </main>
+  </div>
 </BaseLayout>
 
 <script is:inline>

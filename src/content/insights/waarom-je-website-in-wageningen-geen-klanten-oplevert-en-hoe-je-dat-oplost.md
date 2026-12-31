@@ -13,7 +13,6 @@ draft: false
 image:
   src: /uploads/chatgpt-image-16-feb-2026-20_16_59.png
   alt: Gefocuste homepage met duidelijke structuur voor webdesign in Wageningen
-ogImage: /uploads/og/website-wageningen-geen-klanten.png
 category: Webdesign
 tags:
   - webdesign Wageningen

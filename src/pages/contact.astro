@@ -3,25 +3,30 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { socials } from "../data/socials";
 
 const page = {
-  title: "Contact | TwinPixel",
+  title: "Contact met TwinPixel | Webdesignbureau in Wageningen",
   description:
-    "Neem contact op met TwinPixel. Dien een projectaanvraag in of stel direct je vraag. TwinPixel helpt MKB in Wageningen met high-end webdesign, SEO-structuur en performance.",
+    "Bespreek je website, huisstijl of webapp met Twan en Emma in Wageningen. Mail, stuur een WhatsApp of vraag een kennismaking aan.",
 };
 
 const company = {
   name: "TwinPixel",
   location: "Wageningen, Nederland",
-  address: "Oude diedenweg 16, 6704 AD",
+  address: "Oude Diedenweg 16, 6704 AD",
   email: "info@twinpixel.nl",
   phone: "+31 6 82579179",
   whatsapp: "https://wa.me/31682579179",
   instagram: socials.instagram,
   linkedin: socials.linkedin,
-  maps: "https://www.google.com/maps/search/?api=1&query=Oude+diedenweg+16,+6704+AD+Wageningen",
+  maps: "https://www.google.com/maps/search/?api=1&query=Oude+Diedenweg+16,+6704+AD+Wageningen",
 };
 ---
 
-<BaseLayout title={page.title} description={page.description}>
+<BaseLayout title={page.title} description={page.description} breadcrumb="Contact" schema={{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  url: new URL("/contact/", Astro.site).href,
+  mainEntity: { "@id": new URL("/#organization", Astro.site).href },
+}}>
   <div class="page">
     <section class="hero" aria-label="Contact">
       <div class="bg-glow"></div>

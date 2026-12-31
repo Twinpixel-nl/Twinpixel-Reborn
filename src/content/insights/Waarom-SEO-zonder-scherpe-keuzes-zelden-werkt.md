@@ -14,7 +14,6 @@ image:
   src: "/uploads/b2329ebf-31f1-4c9a-ae9f-1af50b983e49.png"
   alt: "Abstract beeld dat focus en strategische keuzes in SEO en webdesign symboliseert"
 
-ogImage: "/uploads/og/seo-zonder-focus-strategie.png"
 
 category: "SEO"
 

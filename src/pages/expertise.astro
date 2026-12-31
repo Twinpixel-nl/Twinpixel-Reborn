@@ -5,17 +5,18 @@ import { expertiseItems } from "../data/expertise";
 ---
 
 <BaseLayout
-  title="Twinpixel | Expertise"
-  description="Drie kerngebieden. Kies je expertise en bekijk aanpak, deliverables en resultaat."
+  breadcrumb="Expertise"
+  title="Webdesign, branding en webapplicaties | TwinPixel"
+  description="Vergelijk de diensten van TwinPixel in Wageningen. Bekijk de aanpak en prijzen voor een huisstijl, bedrijfswebsite, webapplicatie of rekentool."
 >
   <!-- Hero Section -->
   <section class="hero">
     <div class="container hero-inner">
       <p class="kicker fade-item" style="animation-delay: 0.1s">Onze Expertise</p>
-      <h1 class="h1 fade-item" style="animation-delay: 0.2s">Drie routes naar succes</h1>
+      <h1 class="h1 fade-item" style="animation-delay: 0.2s">Branding, websites en webapps</h1>
       <p class="lead fade-item" style="animation-delay: 0.3s">
-        We bouwen websites die werken. Kies één of combineer meerdere expertises
-        voor een complete digitale oplossing. Branding als fundament, websites als kracht.
+        Van een eerste huisstijl tot een website of een rekentool voor je organisatie.
+        Bekijk per dienst hoe we werken, wat je krijgt en wat het kost.
       </p>
     </div>
   </section>
@@ -34,7 +35,7 @@ import { expertiseItems } from "../data/expertise";
         {expertiseItems.map((item) => (
           <a
             class="expertise-card"
-            href={`/expertise/${item.slug}`}
+            href={`/expertise/${item.slug}/`}
             style={`--accent: ${item.accent};`}
             aria-label={`Bekijk ${item.title} expertise`}
           >
@@ -121,8 +122,8 @@ import { expertiseItems } from "../data/expertise";
           </div>
 
           <div class="maintenance-actions">
-            <Button href="/contact" variant="primary" label="Vraag een kennismaking aan" />
-            <Button href="/contact" variant="secondary" label="Vraag prijsindicatie" />
+            <Button href="/contact/" variant="primary" label="Vraag een kennismaking aan" />
+            <Button href="/contact/" variant="secondary" label="Vraag prijsindicatie" />
           </div>
 
           <p class="maintenance-note">
