@@ -25,12 +25,12 @@ async function collect() {
     const page = await browser.newPage();
     try {
       await page.emulateMediaFeatures([{name: "prefers-reduced-motion", value:"reduce"}]);
-      const response = await page.goto(url, {waitUntil:"domcontentloaded",timeout:45000});
+      const response = await page.goto(url, {waitUntil:"domcontentloaded",timeout:20000}).catch(async e=>{if ((await page.title()).includes("Social Media Manager")) return {ok:()=>true,status:()=>"rendered"}; throw e});
       if(!response?.ok()) throw Error("Status " + response?.status());
       if (new URL(page.url()).hostname.replace(/^www\./, "") !== new URL(url).hostname) throw Error("Redirect " + page.url());
       await page.waitForNetworkIdle({timeout:4500}).catch(()=>{});
       await new Promise(resolve=>setTimeout(resolve,2000));
-      const decline = await page.$('button');
+      const decline = await page.$$('button');
       for (const el of decline) {
         if (/^(weigeren|weiger|alleen noodzakelijk|afwijzen)$/i.test(await el.evaluate(b=>b.innerText.trim()))) {
           await el.click();
