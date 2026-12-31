@@ -284,16 +284,16 @@ const pricePrefix = item.costs.isStartingAt === false ? "" : "Vanaf ";
         )}
 
         {item.slug === "website-launch" && (
-          {item.slug === "website-launch" && (
+          <>
             <p class="p"><a class="backlink" href="/website-laten-maken-wageningen/">Website laten maken in Wageningen →</a></p>
-          )}
-          {item.slug === "technical-build" && (
-            <p class="p"><a class="backlink" href="/cases/wur-hr-tools/">Bekijk de HR-tools voor WUR →</a></p>
-          )}
-          {item.slug === "brand-basis" && (
-            <p class="p"><a class="backlink" href="/cases/jongerenraad-wageningen/">Huisstijl voor Jongerenraad Wageningen →</a></p>
-          )}
-          <p class="p"><a class="backlink" href="/expertise/#onderhoud">Bekijk hosting en onderhoud →</a></p>
+            <p class="p"><a class="backlink" href="/expertise/#onderhoud">Bekijk hosting en onderhoud →</a></p>
+          </>
+        )}
+        {item.slug === "technical-build" && (
+          <p class="p"><a class="backlink" href="/cases/wur-hr-tools/">Bekijk de HR-tools voor WUR →</a></p>
+        )}
+        {item.slug === "brand-basis" && (
+          <p class="p"><a class="backlink" href="/cases/jongerenraad-wageningen/">Huisstijl voor Jongerenraad Wageningen →</a></p>
         )}
 
         <div class="actions">
