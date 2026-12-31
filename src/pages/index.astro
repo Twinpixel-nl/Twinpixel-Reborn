@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Expertise from "../components/Expertise.astro";
 import CasesPreview from "../components/CasesPreview.astro";
-import ProjectExperience from "../components/ProjectExperience.astro";
 
 const mapsUrl =
   "https://www.google.com/maps/place/Twinpixel/@51.980899,5.6787299,17z/data=!4m8!3m7!1s0xa7b2749962b349e7:0x556d7170e66ed503!8m2!3d51.980899!4d5.6813048!9m1!1b1!16s%2Fg%2F11x0p6wbdm?entry=ttu";
@@ -300,7 +299,6 @@ const faqSchema = {
         <img loading="lazy" decoding="async" src="/logos/Logo-wageningen.webp" alt="Gemeente Wageningen" class="client-logo client-logo-lg" />
       </div>
     </div>
-    <ProjectExperience />
   </div>
 </section>
 
@@ -651,7 +649,7 @@ const faqSchema = {
 
 /* Clients */
 .clients {
-  padding: 72px 0 42px;
+  padding: 72px 0;
   border-top: 1px solid var(--stroke);
   background: radial-gradient(circle at 50% 0%, rgba(47, 137, 255, 0.03), transparent 70%);
 }
