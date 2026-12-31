@@ -54,6 +54,10 @@ for (const file of readdirSync("dist", { recursive: true })) {
     check(work?.url === url && work.image === meta("og:image"), path + " case metadata");
     const clients = tags("a").filter(n => attr(n, "data-client") !== undefined);
     const designs = tags("a").filter(n => attr(n, "data-design") !== undefined);
+    if (path === "/cases/social-media-manager/") {
+      const design = attr(designs[0], "href");
+      check(designs.length === 1 && design?.startsWith("/_astro/") && !work?.workExample, "Use a local design for the archived case");
+    }
     const expected = {"/cases/wur-hr-tools/":5};
     check(clients.length + designs.length === (expected[path] ?? 1), path + " missing project links");
     const destinations = clients.map(a => attr(a, "href"));
@@ -69,6 +73,12 @@ for (const file of readdirSync("dist", { recursive: true })) {
     check(new Set(destinations).size === destinations.length && destinations.every(h => h?.startsWith("https://")), path + " invalid client links");
   }
   if (path === "/cases/") {
+    const brandCards = tags("li").filter(n => attr(n, "data-types")?.split(" ").includes("Huisstijl"));
+    const brandLinks = brandCards.map(n => attr([...elements(n)].find(el => el.tagName === "a"), "href"));
+    for (const slug of ["meurs-metaaldesign", "by-britt-nails", "jongerenraad-wageningen", "de-wet-van-staal",
+      "hettraumavoorbij", "social-media-manager", "bjornos", "sv-null"]) {
+      check(brandLinks.filter(link => link === "/cases/" + slug + "/").length === 1, "Missing or duplicate huisstijl: " + slug);
+    }
     const list = graph.find(n => n["@type"] === "CollectionPage")?.mainEntity?.itemListElement ?? [];
     const detailUrls = [...sitemap].filter(url => url.startsWith(site + "/cases/") && url !== site + "/cases/");
     check(list.length > 0 && list.length === detailUrls.length && detailUrls.every(url => list.some(entry => entry.url === url)), "Case overview/sitemap mismatch");

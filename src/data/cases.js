@@ -18,7 +18,7 @@ import byBrittNailsImg from "../assets/cases/by-britt-nails.webp";
 import svnullImg from "../assets/cases/svnull.webp";
 import wurOptareImg from "../assets/cases/wur-optare.webp";
 import hettraumavoorbijImg from "../assets/cases/hettraumavoorbij.webp";
-import socialmediamanagerImg from "../assets/cases/socialmediamanager.webp";
+import socialmediamanagerImg from "../assets/cases/socialmediamanager.jpg";
 
 // The order here is also the order on /cases/.
 export const cases = [
@@ -102,12 +102,13 @@ export const cases = [
   {
     slug: "meurs-metaaldesign",
     title: "Meurs Metaaldesign",
-    seoTitle: "Portfoliowebsite voor Meurs Metaaldesign",
-    metaDescription: "Bekijk hoe TwinPixel het maatwerk van Harvey Meurs online laat zien. Van stalen pergola’s en buitenkeukens tot de werkwijze van Meurs Metaaldesign.",
+    seoTitle: "Huisstijl en portfolio voor Meurs Metaaldesign",
+    metaDescription: "Voor Meurs Metaaldesign ontwierp TwinPixel een huisstijl en portfoliowebsite. Bekijk hoe Harvey Meurs zijn stalen pergola’s en buitenkeukens laat zien.",
     description: "Een portfolio voor het metalen maatwerk van Harvey Meurs, van pergola tot buitenkeuken.",
-    tags: "Webdesign · Portfolio",
+    tags: "Huisstijl · Webdesign",
     types: [
-      "Websites"
+      "Websites",
+      "Huisstijl"
     ],
     featured: true,
     image: meursMetaaldesignImg,
@@ -115,7 +116,7 @@ export const cases = [
     color: "#e8bf83",
     website: "https://meursmetaaldesign.nl/",
     question: "Een pergola wordt voor één tuin ontworpen. Hoe laat je met afgeronde projecten zien wat er mogelijk is voor iemand met een heel ander huis of een andere tuin?",
-    approach: "We combineren foto’s van het werk met uitleg over de maker en zijn werkwijze. Onder ‘Maatwerk’ staan concrete voorbeelden, zoals stalen pergola’s, plantenbakken en buitenkeukens.",
+    approach: "Voor de huisstijl kozen we stevige zwarte letters en goudgele accenten. De dunne lijn rond het beeldmerk komt terug in de contactknop. Op de lichte pagina’s krijgen de foto’s van het staalwerk alle ruimte.",
     outcome: "Bezoekers kunnen ideeën opdoen, lezen hoe Harvey van een schets tot een eindproduct komt en vanuit hetzelfde menu hun eigen plan bespreken."
   },
   {
@@ -157,19 +158,20 @@ export const cases = [
   {
     slug: "by-britt-nails",
     title: "By Britt Nails",
-    seoTitle: "Website voor By Britt Nails in Wageningen",
-    metaDescription: "Voor nagelstudio By Britt Nails in Wageningen combineerde TwinPixel een portfolio met informatie over BIAB, nail art, behandelingen en prijzen.",
+    seoTitle: "Huisstijl en website voor By Britt Nails in Wageningen",
+    metaDescription: "Bekijk de huisstijl en website die TwinPixel ontwierp voor By Britt Nails in Wageningen. Van het roze logo tot een portfolio met nail art en een prijslijst.",
     description: "Een portfolio met nail art, behandelingen en prijzen voor een Wageningse nagelstudio.",
-    tags: "Webdesign · Wageningen",
+    tags: "Huisstijl · Webdesign",
     types: [
-      "Websites"
+      "Websites",
+      "Huisstijl"
     ],
     image: byBrittNailsImg,
     imageAlt: "Homepage van By Britt Nails met het roze logo en voorbeelden van nail art",
     color: "#e4b7df",
     website: "https://bybrittnails.nl/",
     question: "Voor een eerste afspraak wil je weten of de stijl van de nagelstudio bij je past en wat de behandeling kost. De foto’s en de prijslijst zijn daarbij allebei belangrijk.",
-    approach: "We gaven Britt en haar werk de hoofdrol. In het portfolio staan voorbeelden van haar nagelontwerpen. Bij de diensten vinden bezoekers uitleg en prijzen voor onder meer BIAB en nail art.",
+    approach: "We ontwierpen een huisstijl rond het roze logo van By Britt Nails. In het portfolio staan Britts nagelontwerpen centraal. Op de dienstenpagina kunnen klanten de behandelingen en prijzen voor onder meer BIAB en nail art vergelijken.",
     outcome: "Klanten kunnen een ontwerp uitkiezen, de bijbehorende behandeling opzoeken en bij Britt terecht voor een afspraak in Wageningen."
   },
   {
@@ -246,37 +248,39 @@ export const cases = [
   {
     slug: "de-wet-van-staal",
     title: "De Wet van Staal",
-    seoTitle: "Website voor technisch vakwerk van De Wet van Staal",
-    metaDescription: "Voor De Wet van Staal bracht TwinPixel technisch onderhoud, reparaties en laswerk samen op een zakelijke website met werkvoorbeelden van Harvey Meurs.",
+    seoTitle: "Huisstijl en website voor De Wet van Staal",
+    metaDescription: "TwinPixel ontwierp de huisstijl en website van De Wet van Staal. Bekijk hoe Harvey Meurs zijn werk in technisch onderhoud, reparatie en laswerk presenteert.",
     description: "Een zakelijke website voor technisch onderhoud, reparaties en laswerk.",
-    tags: "Webdesign · Techniek",
+    tags: "Huisstijl · Webdesign",
     types: [
-      "Websites"
+      "Websites",
+      "Huisstijl"
     ],
     image: dewetvanstaalImg,
     imageAlt: "Website van De Wet van Staal met Harvey Meurs en zijn technische werkzaamheden",
     color: "#d6ae6e",
     website: "https://dewetvanstaal.nl/",
     question: "Een bedrijf dat extra technische capaciteit zoekt, wil weten welke werkzaamheden Harvey Meurs uitvoert en wie er straks op de werkvloer staat.",
-    approach: "We koppelden de uitleg over onderhoud, reparaties en laswerk aan voorbeelden uit de praktijk. Harvey staat zelf in beeld en licht op een eigen pagina zijn ervaring toe.",
+    approach: "In de huisstijl van De Wet van Staal combineren we een donkere achtergrond met witte koppen en goudgele contactknoppen. Naast de werkzaamheden staat een portret van Harvey. Zo zien bedrijven meteen wie ze inschakelen.",
     outcome: "Een opdrachtgever kan het werk vergelijken met de eigen technische vraag en direct contact leggen met de vakman die de opdracht uitvoert."
   },
   {
     slug: "hettraumavoorbij",
     title: "Het Trauma Voorbij",
-    seoTitle: "Online leeromgeving voor Het Trauma Voorbij",
-    metaDescription: "Bekijk hoe TwinPixel voor Het Trauma Voorbij het openbare aanbod en de online leeromgeving voor deelnemers met elkaar verbond.",
+    seoTitle: "Huisstijl en leeromgeving voor Het Trauma Voorbij",
+    metaDescription: "Voor Het Trauma Voorbij ontwierp TwinPixel een rustige huisstijl en een website waar bezoekers de community leren kennen en deelnemers hun videolessen vinden.",
     description: "Een online community met informatie en videolessen voor volwassenen met een complexe jeugd.",
-    tags: "Webdesign · Online leren",
+    tags: "Huisstijl · Webdesign",
     types: [
-      "Websites"
+      "Websites",
+      "Huisstijl"
     ],
     image: hettraumavoorbijImg,
     imageAlt: "Startpagina van Het Trauma Voorbij met toegang tot het aanbod en de leeromgeving",
     color: "#9bb9d6",
     website: "https://hettraumavoorbij.nl/",
     question: "Hoe geef je nieuwe bezoekers de ruimte om rustig te ontdekken wat de community biedt, terwijl bestaande deelnemers direct naar hun eigen omgeving willen?",
-    approach: "Op het openbare deel van de site staan de achtergrond van de maker, het aanbod en veelgestelde vragen. In het menu hebben aanmelden en inloggen ieder een eigen plek.",
+    approach: "Voor de huisstijl kozen we zachte blauwtinten en een boom als beeldmerk. Op de homepage sluit de bosfoto daarop aan. Via het menu kunnen bezoekers het aanbod verkennen en deelnemers meteen inloggen.",
     outcome: "Nieuwe bezoekers kunnen zich eerst inlezen. Deelnemers gaan via hun account naar het lesmateriaal en de beheerder kan zelf video’s en cursussen toevoegen."
   },
   {
@@ -327,47 +331,49 @@ export const cases = [
       "Huisstijl"
     ],
     image: socialmediamanagerImg,
-    imageAlt: "Homepage van Social Media Manager in de door TwinPixel ontworpen huisstijl",
-    color: "#b2b7e5",
+    imageAlt: "Homepage van Social Media Manager met een teamfoto, donkerblauw menu en paarse knop voor een kennismaking",
+    color: "#c1a8e8",
     archived: true,
     question: "Hoe zorg je dat bezoekers op de website hetzelfde merk herkennen als in een bericht op sociale media of in een voorstel aan een klant?",
-    approach: "We begonnen met het logo, de kleuren en de typografie. Die keuzes legden we vast in een huisstijlgids en pasten we vervolgens toe op de website.",
+    approach: "We legden het logo, de kleuren en de typografie vast in een huisstijlgids. Op de website combineerden we het donkerblauwe menu met een grote teamfoto en een paarse knop voor een kennismaking.",
     outcome: "Het ontwerp bracht de diensten en voorbeelden van het werk samen. Met de huisstijlgids kon het team ook nieuwe uitingen in dezelfde stijl maken."
   },
   {
     slug: "bjornos",
     title: "BJORNOS",
-    seoTitle: "Artiestenwebsite voor house-dj BJORNOS uit Utrecht",
-    metaDescription: "Voor de Utrechtse house-dj BJORNOS bouwde TwinPixel een artiestenwebsite waarop organisatoren sets kunnen beluisteren en een boeking kunnen aanvragen.",
+    seoTitle: "Huisstijl en artiestenwebsite voor dj BJORNOS",
+    metaDescription: "Bekijk de huisstijl en artiestenwebsite van BJORNOS. TwinPixel gaf de Utrechtse house-dj een eigen plek voor zijn muziek, sets en boekingen.",
     description: "Een artiestenwebsite voor een Utrechtse house-dj, met sets en boekingen.",
-    tags: "Webdesign · Muziek",
+    tags: "Huisstijl · Webdesign",
     types: [
-      "Websites"
+      "Websites",
+      "Huisstijl"
     ],
     image: bjornosImg,
     imageAlt: "Artiestenwebsite van BJORNOS met muziek, een foto van de dj en de knop Book Me",
     color: "#d09b86",
     website: "https://bjornos.nl/",
     question: "Een boekingsaanvraag begint vaak met luisteren. Organisatoren willen weten of de muziek bij hun evenement past en hoe ze de dj kunnen bereiken.",
-    approach: "We brachten de muziek van BJORNOS en zijn boekingsknop samen op de homepage. De donkere achtergrond en oranje accenten komen terug op de pagina’s over de artiest en zijn muziek.",
-    outcome: "Een organisator kan een set beluisteren, meer lezen over de dj en via ‘Book Me’ een aanvraag doen. Fans kunnen via de site verder naar zijn muziekkanalen."
+    approach: "We ontwierpen voor BJORNOS een donkere huisstijl met oranje accenten. Op de homepage staan zijn muziek en de knop ‘Book Me’ bij elkaar. Zo kunnen organisatoren na het luisteren meteen een boeking aanvragen.",
+    outcome: "Organisatoren vinden de sets, achtergrond van de dj en boekingsinformatie op één plek. Fans kunnen via de site verder naar zijn muziekkanalen."
   },
   {
     slug: "sv-null",
     title: "s.v. NULL",
-    seoTitle: "Website voor studievereniging NULL in Ede",
-    metaDescription: "Bekijk de website van s.v. NULL, de studievereniging voor HBO-ICT aan de CHE in Ede. TwinPixel gaf de kalender, leden en partners een eigen plek.",
+    seoTitle: "Huisstijl en website voor s.v. NULL in Ede",
+    metaDescription: "TwinPixel ontwierp de huisstijl en website van s.v. NULL, de studievereniging voor HBO-ICT aan de CHE in Ede. Bekijk de agenda en de pagina’s voor leden en partners.",
     description: "Een verenigingswebsite voor de studenten van HBO-ICT aan de CHE in Ede.",
-    tags: "Webdesign · Onderwijs",
+    tags: "Huisstijl · Webdesign",
     types: [
-      "Websites"
+      "Websites",
+      "Huisstijl"
     ],
     image: svnullImg,
     imageAlt: "Zwarte homepage van s.v. NULL met het gele logo en de knop om lid te worden",
     color: "#e5c463",
     website: "https://svnull.nl/",
     question: "Voor nieuwe studenten is de website een eerste kennismaking met de studievereniging. Leden willen vooral weten wanneer de volgende activiteit plaatsvindt.",
-    approach: "We plaatsten de kalender in het hoofdmenu en maakten aparte ingangen voor studenten die lid willen worden en bedrijven die de vereniging willen steunen.",
+    approach: "Voor de huisstijl van s.v. NULL kozen we geel op zwart. Het gele logo valt op tegen de donkere achtergrond. We gaven de kalender een vaste plek in het menu en maakten aparte pagina’s voor nieuwe leden en partners.",
     outcome: "Studenten vinden activiteiten en informatie over hun opleiding op dezelfde plek. Potentiële partners kunnen bekijken met welke bedrijven de vereniging al samenwerkt."
   }
 ];

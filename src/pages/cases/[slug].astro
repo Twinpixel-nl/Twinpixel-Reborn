@@ -14,9 +14,11 @@ export function getStaticPaths() {
 
 const { project: c, next } = Astro.props;
 const examples = c.tools;
-const service = c.types.includes("Webapps") ? ["technical-build", "Webapps op maat"]
-  : c.types.includes("Huisstijl") ? ["brand-basis", "Logo en huisstijl"]
-  : ["website-launch", "Websites op maat"];
+const services = [
+  { type: "Huisstijl", slug: "brand-basis", label: "Logo en huisstijl" },
+  { type: "Websites", slug: "website-launch", label: "Websites op maat" },
+  { type: "Webapps", slug: "technical-build", label: "Webapps op maat" },
+].filter(service => c.types.includes(service.type));
 const share = await getImage({src:c.image, width:1200, format:"jpg", quality:86});
 const description = c.metaDescription;
 const schema = {
@@ -45,7 +47,7 @@ const schema = {
           <a class="external" href={c.website} target="_blank" rel="noopener noreferrer" data-client>
             {c.types.includes("Webapps") ? "Open de rekentool" : "Bezoek de website"} <span aria-hidden="true">↗</span>
           </a>
-        ) : <a class="external" href={c.image.src} data-design target="_blank" rel="noopener noreferrer">Bekijk het ontwerp ↗</a>}
+        ) : <a class="external" href={c.image.src} data-design target="_blank" rel="noopener noreferrer">Bekijk het ontwerp op ware grootte ↗</a>}
       </div>
       <ProjectScreen project={c} large loading="eager" />
     </header>
@@ -78,7 +80,9 @@ const schema = {
     <div class="cta">
       <div>
         <h2>Ook een project in gedachten?</h2>
-        <a href={`/expertise/${service[0]}/`}>{service[1]} →</a>
+        <div class="services">
+          {services.map(service => <a href={`/expertise/${service.slug}/`}>{service.label} →</a>)}
+        </div>
       </div>
       <Button href="/contact/#aanvraag" label="Plan een kennismaking" />
     </div>
@@ -119,6 +123,7 @@ const schema = {
   }
   .cta,nav {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
   .cta {margin-top:24px;background:linear-gradient(120deg,#1c2546,#10233e);border:1px solid var(--stroke);border-radius:20px;padding:clamp(22px,4vw,46px);}
+  .services {display:flex;flex-wrap:wrap;gap:12px 24px;}
   .cta h2 {margin-bottom:14px;}
   nav {padding-top:36px;font-size:15px;}
   @media(max-width:930px){header,.story section {grid-template-columns:minmax(0,1fr);} .story section{gap:14px;}}
