@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
+import ProjectExperience from "../components/ProjectExperience.astro";
 import CaseCard from "../components/CaseCard.astro";
 import { listedCases } from "../data/cases.js";
 
@@ -45,6 +46,7 @@ const schema = {
         </li>
       ))}
     </ul>
+    <div data-experience hidden><ProjectExperience /></div>
   </section>
   <section class="container contact-block">
     <h2>Wat kunnen we voor jou maken?</h2>
@@ -56,6 +58,7 @@ const schema = {
   const filters = document.querySelector<HTMLElement>(".projects .filters");
   const grid = document.querySelector(".projects .grid");
   const cards = document.querySelectorAll<HTMLElement>(".projects [data-types]");
+  const experience = document.querySelector<HTMLElement>("[data-experience]");
   const message = document.querySelector<HTMLElement>(".projects [role=status]");
   if (filters) {
     filters.hidden = false;
@@ -65,6 +68,7 @@ const schema = {
     }));
     buttons.forEach(button => button.addEventListener("click", () => {
       const type = button.dataset.filter!;
+      if (experience) experience.hidden = type !== "Webapps";
       let count = 0;
       buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
       cards.forEach(card => {
