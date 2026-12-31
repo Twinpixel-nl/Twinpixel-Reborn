@@ -40,9 +40,9 @@ import { expertiseItems } from "../data/expertise";
             aria-label={`Bekijk ${item.title} expertise`}
           >
             <div class="card-header">
-              <div class="card-badge" style={`background: ${item.accent}20; color: ${item.accent};`}>
+              <h2 class="card-badge" style={`background: ${item.accent}20; color: ${item.accent};`}>
                 {item.title}
-              </div>
+              </h2>
               <div class="card-icon" style={`background: ${item.accent}15;`}>
                 <div class="icon-placeholder" style={`background: ${item.accent};`}></div>
               </div>
@@ -53,7 +53,7 @@ import { expertiseItems } from "../data/expertise";
 
               <div class="card-features">
                 <div class="feature-group">
-                  <h4 class="feature-title">Wat je krijgt</h4>
+                  <h3 class="feature-title">Wat je krijgt</h3>
                   <ul class="feature-list">
                     {item.whatYouGet.slice(0, 2).map((feature) => (
                       <li>{feature}</li>
@@ -62,7 +62,7 @@ import { expertiseItems } from "../data/expertise";
                 </div>
 
                 <div class="feature-group">
-                  <h4 class="feature-title">Aanpak</h4>
+                  <h3 class="feature-title">Aanpak</h3>
                   <ul class="feature-list numbered">
                     {item.steps.slice(0, 2).map((step) => (
                       <li>
@@ -284,6 +284,7 @@ import { expertiseItems } from "../data/expertise";
   }
 
   .card-badge {
+    margin: 0;
     padding: 8px 16px;
     border-radius: 20px;
     font-size: 14px;

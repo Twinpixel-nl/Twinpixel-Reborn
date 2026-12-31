@@ -150,7 +150,7 @@ const jsonLd = [
   alt="Team TwinPixel overlegt over het laten maken van een website in Wageningen"
   class="hero-img"
   widths={[400, 800, 1200]}
-  sizes="(max-width: 1024px) 100vw, 45vw"
+  sizes="(max-width: 632px) calc(100vw - 32px), (max-width: 1024px) 600px, 468px"
   loading="eager"
   priority
   format="webp"
@@ -355,7 +355,7 @@ const jsonLd = [
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 50px; }
       .hero-text-side { display: flex; flex-direction: column; align-items: center; }
-      .hero-image-side { order: -1; max-width: 600px; margin: 0 auto; }
+      .hero-image-side { order: -1; width: 100%; max-width: 600px; margin: 0 auto; }
       .cta, .proof { justify-content: center; }
       .reviews-grid { grid-template-columns: 1fr; }
     }

@@ -19,6 +19,12 @@
   status = 301
   force = true
 
+# Moved article, still crawled under the old blog URL.
+[[redirects]]
+  from = "/blog/wat-maakt-een-website-betrouwbaar-design-signalen-die-klanten-overtuigen.html"
+  to = "/insights/waarom-bezoekers-binnen-5-seconden-afhaken-en-wat-je-mist/"
+  status = 301
+
 # Alternate paths requested by visitors and crawlers.
 [[redirects]]
   from = "/sitemap.xml"
