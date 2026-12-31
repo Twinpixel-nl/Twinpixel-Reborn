@@ -30,6 +30,12 @@
   to = "/cases/"
   status = 301
 
+# Optare now has its own section in the WUR case.
+[[redirects]]
+  from = "/cases/wur-optare/"
+  to = "/cases/wur-hr-tools/#optare"
+  status = 301
+
 # Alternate paths requested by visitors and crawlers.
 [[redirects]]
   from = "/sitemap.xml"

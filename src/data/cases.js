@@ -44,42 +44,60 @@ export const cases = [
   {
     slug: "wur-hr-tools",
     title: "WUR HR-tools",
-    seoTitle: "Vier HR-tools voor Wageningen University & Research",
-    metaDescription: "Voor Wageningen University & Research bouwde TwinPixel vier HR-tools. Bekijk de tools voor verlof, ketenbepaling en het vitaliteitspact.",
-    description: "Vier tools voor vragen over verlof, tijdelijke contracten en het vitaliteitspact.",
+    seoTitle: "Vijf HR-rekentools voor Wageningen University & Research",
+    metaDescription: "TwinPixel bouwde vijf HR-tools voor Wageningen University & Research. Bekijk Optare en de rekentools voor verlof, tijdelijke contracten en het vitaliteitspact.",
+    description: "Vijf rekentools voor medewerkers en HR-adviseurs van Wageningen University & Research.",
     tags: "Webapps · HR",
-    types: [
-      "Webapps"
-    ],
+    types: ["Webapps"],
     featured: true,
     image: wurVitaliteitImg,
     imageAlt: "Simulatietool voor het vitaliteitspact met de invoer en de uitkomst naast elkaar",
     color: "#acd48c",
     tools: [
       {
+        id: "optare",
+        label: "Optare",
+        description: "Wat betekent het voor mijn nettoloon als ik een fiets aanschaf via Optare? Medewerkers kunnen de uitruil van een fiets, reiskosten, extra verlof of vakbondscontributie doorrekenen. Naast de invoer zien ze een indicatie van het financiële effect.",
+        url: "https://wuroptarerekentool.netlify.app/",
+        image: wurOptareImg,
+        alt: "Optare met de keuze voor reiskosten, fiets, extra verlof of vakbondscontributie"
+      },
+      {
+        id: "vitaliteitspact",
         label: "Vitaliteitspact",
+        description: "Medewerkers vullen hun werkuren, salarisschaal en inkomen in om te zien wat een variant van het vitaliteitspact voor hen betekent.",
         url: "https://wurvitaliteitspacttool.netlify.app/",
-        image: wurVitaliteitImg
+        image: wurVitaliteitImg,
+        alt: "Keuze tussen WU en WR met de berekening voor een variant van het vitaliteitspact"
       },
       {
+        id: "ouderschapsverlof",
         label: "Ouderschapsverlof",
+        description: "Op basis van het resterende verlof en de opname per week berekent de tool hoelang het verlof nog duurt en wanneer het naar verwachting eindigt.",
         url: "https://wurouderschapsverlof.netlify.app/",
-        image: wurOuderschapsverlofImg
+        image: wurOuderschapsverlofImg,
+        alt: "Invoervelden voor de resterende verlofuren, de wekelijkse opname en de startdatum"
       },
       {
+        id: "ketenbepaling",
         label: "Ketenbepaling",
+        description: "HR-adviseurs voeren tijdelijke contracten en onderbrekingen in om te bekijken welke periodes samen een keten vormen.",
         url: "https://wurketenbepalingstool.netlify.app/",
-        image: wurKetenImg
+        image: wurKetenImg,
+        alt: "Overzicht van tijdelijke contractperiodes met begin- en einddatums"
       },
       {
+        id: "verlof-bij-urenwijziging",
         label: "Verlof bij urenwijziging",
+        description: "Als iemand meer of minder gaat werken, laat de tool zien wat de verschillende contractperiodes betekenen voor de verlofuren in dat jaar.",
         url: "https://verlofrechtenurenwijzigingwur.netlify.app/",
-        image: wurUrenImg
+        image: wurUrenImg,
+        alt: "Contractgegevens per periode en de bijbehorende verlofrechten"
       }
     ],
-    question: "Wat gebeurt er met mijn verlof als ik minder ga werken? Wanneer eindigt mijn ouderschapsverlof? Voor medewerkers en HR-adviseurs van Wageningen University & Research hangt het antwoord af van hun eigen situatie.",
-    approach: "We bouwden vier aparte tools. Elke tool begint bij één vraag en toont de invoer die daarvoor nodig is. Waar de regeling verschilt, kiezen gebruikers eerst tussen Wageningen University en Wageningen Research.",
-    outcome: "Medewerkers kunnen hun werkuren aanpassen en de gevolgen voor hun verlof bekijken. HR-adviseurs kunnen opeenvolgende contractperiodes naast elkaar zetten. De tools zijn beschikbaar in het Nederlands en Engels."
+    question: "Wat gebeurt er met mijn verlof als ik minder ga werken? En wat levert het op als ik via mijn werkgever een fiets aanschaf? Voor medewerkers van Wageningen University & Research hangt het antwoord af van hun contract en de keuzes die ze maken.",
+    approach: "We bouwden voor elke regeling een aparte webapp. De gebruiker begint met de gegevens die voor die berekening nodig zijn. Waar de regels verschillen, vraagt de tool eerst of iemand bij Wageningen University of Wageningen Research werkt.",
+    outcome: "Medewerkers kunnen zelf verschillende keuzes vergelijken. Zo zien ze bij Optare wat een ander bedrag doet met de uitkomst. HR-adviseurs kunnen met de ketentool nagaan hoe tijdelijke contracten op elkaar aansluiten."
   },
   {
     slug: "meurs-metaaldesign",
@@ -206,24 +224,6 @@ export const cases = [
     question: "Hoe maak je voor jongeren duidelijk wat de raad doet en hoe ze zelf kunnen meepraten over de stad?",
     approach: "We ontwierpen een logo en een huisstijl voor de Jongerenraad. Op de homepage staan twee acties centraal. Je kunt een idee delen of kijken wanneer je bij een vergadering kunt aansluiten.",
     outcome: "Jongeren zien welke thema’s in Wageningen spelen, wie er in de raad zitten en waar ze met hun eigen voorstel terechtkunnen."
-  },
-  {
-    slug: "wur-optare",
-    title: "WUR Optare",
-    seoTitle: "Optare rekentool voor WUR in Wageningen",
-    metaDescription: "Met de Optare-tool van TwinPixel kunnen WUR-medewerkers keuzes voor reiskosten, fiets, extra verlof en vakbondscontributie doorrekenen.",
-    description: "Een rekentool waarmee WUR-medewerkers keuzes in hun arbeidsvoorwaarden verkennen.",
-    tags: "Webapp · HR",
-    types: [
-      "Webapps"
-    ],
-    image: wurOptareImg,
-    imageAlt: "Optare met de keuze voor reiskosten, fiets, extra verlof of vakbondscontributie",
-    color: "#a1c9be",
-    website: "https://wuroptarerekentool.netlify.app/",
-    question: "Wat betekent het financieel als je een fiets of reiskosten uitruilt via Optare? Medewerkers van Wageningen University & Research willen verschillende keuzes kunnen doorrekenen voordat ze een aanvraag doen.",
-    approach: "We maakten één rekenomgeving met vier ingangen. De gebruiker kiest voor reiskosten, een fiets, extra verlof of vakbondscontributie. De invoervelden passen zich aan die keuze aan.",
-    outcome: "Naast de invoer staat een indicatie van de financiële gevolgen. Medewerkers kunnen bedragen wijzigen en bekijken hoe de uitkomst verandert."
   },
   {
     slug: "creations-by-jolan",

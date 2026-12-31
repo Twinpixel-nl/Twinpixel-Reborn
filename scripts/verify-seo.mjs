@@ -54,9 +54,14 @@ for (const file of readdirSync("dist", { recursive: true })) {
     check(work?.url === url && work.image === meta("og:image"), path + " case metadata");
     const clients = tags("a").filter(n => attr(n, "data-client") !== undefined);
     const designs = tags("a").filter(n => attr(n, "data-design") !== undefined);
-    const expected = {"/cases/wur-hr-tools/":4};
+    const expected = {"/cases/wur-hr-tools/":5};
     check(clients.length + designs.length === (expected[path] ?? 1), path + " missing project links");
     const destinations = clients.map(a => attr(a, "href"));
+    if (path === "/cases/wur-hr-tools/") {
+      const tools = work?.workExample ?? [];
+      check(tools.length === 5 && tools.every(t => destinations.includes(t.url)), "WUR metadata and tool links differ");
+      check(pages.get(path).has("optare") && destinations.includes("https://wuroptarerekentool.netlify.app/"), "Missing Optare destination");
+    }
     if (path === "/cases/zonneberg-slotenmaker/") {
       const arnhem = "https://slotenmakerzonneberg.nl/";
       check(destinations[0] === arnhem && work?.workExample?.url === arnhem, path + " wrong Zonneberg domain");
@@ -89,6 +94,7 @@ for (const [source, target] of links) {
   if (!pages.has(pathname)) check(existsSync("dist" + pathname) && statSync("dist" + pathname).isFile(), source + " → " + pathname);
   else if (hash) check(pages.get(pathname).has(decodeURIComponent(hash.slice(1))), source + " → " + pathname + hash);
 }
+check(pages.has("/cases/wur-hr-tools/") && !pages.has("/cases/wur-optare/"), "Keep all WUR tools together");
 check(pages.has("/") && pages.has("/website-laten-maken-wageningen/"), "Missing core pages");
 check(read("/404.html").includes("noindex"), "404 must not be indexed");
 console.log({ pages: pages.size, sitemap: sitemap.size, links: links.length, thumbnails: thumbnails.size,
