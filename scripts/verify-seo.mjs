@@ -49,6 +49,21 @@ for (const file of readdirSync("dist", { recursive: true })) {
     if (target.origin === site) check(existsSync("dist" + decodeURIComponent(target.pathname)), path + " missing " + src);
   };
   asset(meta("og:image"));
+  if (path.startsWith("/cases/") && path !== "/cases/") {
+    const work = graph.find(n => n["@type"] === "CreativeWork");
+    check(work?.url === url && work.image === meta("og:image"), path + " case metadata");
+    const clients = tags("a").filter(n => attr(n, "data-client") !== undefined);
+    const designs = tags("a").filter(n => attr(n, "data-design") !== undefined);
+    const expected = {"/cases/wur-hr-tools/":4, "/cases/zonneberg-slotenmaker/":2};
+    check(clients.length + designs.length === (expected[path] ?? 1), path + " missing project links");
+    const destinations = clients.map(a => attr(a, "href"));
+    check(new Set(destinations).size === destinations.length && destinations.every(h => h?.startsWith("https://")), path + " invalid client links");
+  }
+  if (path === "/cases/") {
+    const list = graph.find(n => n["@type"] === "CollectionPage")?.mainEntity?.itemListElement ?? [];
+    const detailUrls = [...sitemap].filter(url => url.startsWith(site + "/cases/") && url !== site + "/cases/");
+    check(list.length > 0 && list.length === detailUrls.length && detailUrls.every(url => list.some(entry => entry.url === url)), "Case overview/sitemap mismatch");
+  }
   for (const img of tags("img")) {
     const src = attr(img, "src");
     check(src && attr(img, "alt") !== undefined, path + " img src/alt");

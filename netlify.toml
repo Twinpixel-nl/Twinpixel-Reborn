@@ -8,7 +8,7 @@
 
 # Check the actual static output before publishing a PR preview.
 [context.deploy-preview]
-  command = "npm ci && npm run build && npm run check:seo && npm install --ignore-scripts --no-save --no-audit --no-fund puppeteer-core@23 @sparticuz/chromium@131 && node scripts/capture-projects.mjs"
+  command = "npm ci && npm run build && npm run check:seo"
 
 # --- Redirects ---
 
@@ -23,6 +23,11 @@
 [[redirects]]
   from = "/blog/wat-maakt-een-website-betrouwbaar-design-signalen-die-klanten-overtuigen.html"
   to = "/insights/waarom-bezoekers-binnen-5-seconden-afhaken-en-wat-je-mist/"
+  status = 301
+
+[[redirects]]
+  from = "/cases/vvd-wageningen/"
+  to = "/cases/"
   status = 301
 
 # Alternate paths requested by visitors and crawlers.

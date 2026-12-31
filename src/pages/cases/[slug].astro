@@ -1,267 +1,114 @@
 ---
-// src/pages/cases/[slug].astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectScreen from "../../components/ProjectScreen.astro";
+import Button from "../../components/Button.astro";
 import { cases } from "../../data/cases.js";
-// 1. IMPORT de Image component
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 
 export function getStaticPaths() {
-  return cases.map((c) => ({
-    params: { slug: c.slug },
-    props: { c },
+  return cases.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: cases[(i + 1) % cases.length] },
   }));
 }
 
-const { c } = Astro.props;
-const isTool = c.slug.startsWith("wur-");
-const projectType = isTool ? "Webapplicatie" : "Webdesign";
-const summary = `${projectType} voor ${c.previewTitle ?? c.title}. ${c.previewResult ?? c.description}`;
-const caseSchema = {
+const { project: c, next } = Astro.props;
+const examples = c.tools ?? c.regions;
+const service = c.types.includes("Webapps") ? ["technical-build", "Webapps op maat"]
+  : c.types.includes("Huisstijl") ? ["brand-basis", "Logo en huisstijl"]
+  : ["website-launch", "Websites op maat"];
+const share = await getImage({src:c.image, width:1200, format:"jpg", quality:86});
+const description = `Bekijk het project van TwinPixel voor ${c.title}. ${c.description}`;
+const schema = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  name: c.title,
-  description: summary,
+  name: c.seoTitle, description, inLanguage:"nl-NL",
   url: new URL(`/cases/${c.slug}/`, Astro.site).href,
+  image: new URL(share.src, Astro.site).href,
   creator: { "@id": new URL("/#organization", Astro.site).href },
-};
-
-const icons: Record<string, string> = {
-  plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
-  users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
-  chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>`,
-  external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`,
-  google: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>`,
-  target: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`,
-  speed: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/></svg>`
+  workExample: examples
+    ? examples.map(item => ({"@type":c.tools ? "WebApplication" : "WebSite", name:item.label, url:item.url}))
+    : c.website ? {"@type":c.types.includes("Webapps") ? "WebApplication" : "WebSite",name:c.title,url:c.website} : undefined,
 };
 ---
-
-<BaseLayout
-  title={`${projectType} voor ${c.previewTitle ?? c.title}`}
-  description={summary}
-  breadcrumb={c.title}
-  schema={caseSchema}
->
-  
-  <style is:global define:vars={{ projectAccent: c.accent }}>
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #05060a; }
-    ::-webkit-scrollbar-thumb { background: var(--projectAccent); border-radius: 20px; }
-    html { scrollbar-width: thin; scrollbar-color: var(--projectAccent) #05060a; }
-
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), color-mix(in srgb, var(--projectAccent) 8%, transparent) 0%, transparent 60%);
-      z-index: -1;
-      pointer-events: none;
-    }
-  </style>
-
-  <section class="hero" style={`--accent:${c.accent};`}>
-    <div class="container">
-      <nav class="meta-nav">
-        <a href="/cases/" class="mag">Projecten</a> / <span>{c.title}</span>
-      </nav>
-      <h1 class="h1">{c.title}</h1>
-      <p class="lead">{c.description}</p>
-      
-      {c.website && (
-        <a href={c.website} target="_blank" class="live-link mag">
-          Bekijk de website <span class="icon-arrow" set:html={icons.external} />
-        </a>
-      )}
-    </div>
-  </section>
-
-  <section class="case-details" style={`--accent:${c.accent};`}>
-    <div class="container grid">
-      
-      <div class="main-content">
-        <div class="image-frame">
-          <!-- 2. GEBRUIK HIER DE IMAGE COMPONENT -->
-          <Image 
-            src={c.image} 
-            alt={c.imageAlt ?? c.title}
-            width={1200} 
-            height={750} 
-            widths={[400, 720, 960, 1200]}
-            sizes="(max-width: 1024px) calc(100vw - 48px), 740px"
-            fetchpriority="high"
-            class="detail-img"
-            loading="eager" 
-          />
-        </div>
-
-        <div class="content-sections">
-          {c.extra && (
-            <div class="text-block">
-              <span class="label">Het verhaal</span>
-              <div class="story-card">
-                <p class="story-text">{c.extra}</p>
-              </div>
-            </div>
-          )}
-
-          <div class="text-block">
-            <span class="label">De Uitdaging</span>
-            <h2 class="section-title">Vraagstuk</h2>
-            <p class="body-text">{c.challenge}</p>
-          </div>
-
-          <div class="text-block">
-            <span class="label">De Aanpak</span>
-            <h2 class="section-title">Strategie & Realisatie</h2>
-            <div class="approach-cards">
-              {c.overview.map(item => (
-                <div class="approach-item">
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <aside class="sidebar">
-        <div class="glass-card">
-          <span class="label">Impact</span>
-          <div class="stats-list">
-            {c.stats.map(stat => (
-              <div class="stat-box">
-                <div class="stat-icon" style={`color: ${c.accent}`} set:html={icons[stat.icon] || icons.plus} />
-                <div>
-                  <div class="stat-val">{stat.value}</div>
-                  <div class="stat-lab">{stat.label}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div class="glass-card outcome-card">
-          <span class="label">Resultaat</span>
-          <p>{c.outcome}</p>
-          <a class="service-link" href={isTool ? "/expertise/technical-build/" : "/expertise/website-launch/"}>
-            {isTool ? "Een webapp laten bouwen" : "Een website laten maken"} →
+<BaseLayout title={c.seoTitle} description={description} breadcrumb={c.title} schema={schema} ogImage={share.src}>
+  <article class="container project">
+    <a class="back" href="/cases/">← Alle cases</a>
+    <header>
+      <div>
+        <p class="category">{c.tags}</p>
+        <h1>{c.title}</h1>
+        <p class="summary">{c.description}</p>
+        {examples ? (
+          <Button href="#projecten" label={c.tools ? "Bekijk de vier tools ↓" : "Bekijk beide websites ↓"} />
+        ) : !c.archived ? (
+          <a class="external" href={c.website} target="_blank" rel="noopener noreferrer" data-client>
+            {c.types.includes("Webapps") ? "Open de rekentool" : "Bezoek de website"} <span aria-hidden="true">↗</span>
           </a>
+        ) : <a class="external" href={c.image.src} data-design target="_blank" rel="noopener noreferrer">Bekijk het ontwerp ↗</a>}
+      </div>
+      <ProjectScreen project={c} large loading="eager" />
+    </header>
+    {examples && (
+      <section id="projecten">
+        <h2>{c.tools ? "De vier HR-tools van WUR" : "De websites per regio"}</h2>
+        <div class="examples">
+          {examples.map(item => (
+            <a href={item.url} target="_blank" rel="noopener noreferrer" data-client>
+              <Image src={item.image} alt="" widths={[360,560,850,1120]}
+                sizes="(max-width:640px) 90vw, (max-width:1000px) 45vw, 560px" format="webp" loading="lazy" />
+              <span>{item.label} <span aria-hidden="true">↗</span></span>
+            </a>
+          ))}
         </div>
-
-        <div class="glass-card info-card">
-          <div class="info-row"><span>Klant</span> {c.client}</div>
-          {c.year && <div class="info-row"><span>Jaar</span> {c.year}</div>}
-          <div class="info-row tags-row">
-            {c.tags.map(tag => <span class="mini-tag">{tag}</span>)}
-          </div>
-        </div>
-      </aside>
-
+      </section>
+    )}
+    <div class="story">
+      {[[ "De vraag", c.question ],[ "Onze aanpak", c.approach ],[ "Het resultaat", c.outcome ]].map(([heading, copy])=>(
+        <section><h2>{heading}</h2><p>{copy}</p></section>
+      ))}
     </div>
-  </section>
-
-  <script>
-    window.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth) * 100;
-      const y = (e.clientY / window.innerHeight) * 100;
-      document.documentElement.style.setProperty('--mouse-x', `${x}%`);
-      document.documentElement.style.setProperty('--mouse-y', `${y}%`);
-    });
-
-    const mags = document.querySelectorAll('.mag');
-    mags.forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        (el as HTMLElement).style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        (el as HTMLElement).style.transform = `translate(0px, 0px)`;
-      });
-    });
-  </script>
+    <div class="cta">
+      <div>
+        <h2>Ook een project in gedachten?</h2>
+        <a href={`/expertise/${service[0]}/`}>{service[1]} →</a>
+      </div>
+      <Button href="/contact/#aanvraag" label="Plan een kennismaking" />
+    </div>
+    <nav aria-label="Meer cases">
+      <a href="/cases/">Alle cases</a>
+      <a href={`/cases/${next.slug}/`}>Volgende case · {next.title} →</a>
+    </nav>
+  </article>
 </BaseLayout>
 
 <style>
-  /* --- HERO --- */
-  .hero { padding: 120px 0 60px; }
-  .meta-nav { font-size: 13px; color: rgba(255,255,255,0.2); margin-bottom: 24px; text-transform: uppercase; letter-spacing: 1px; }
-  .meta-nav a { color: inherit; text-decoration: none; transition: 0.2s; display: inline-block; }
-  .meta-nav a:hover { color: var(--accent); }
-
-  .h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 700; margin: 0 0 20px; letter-spacing: -0.02em; }
-  .lead { font-size: 20px; color: rgba(255,255,255,0.45); max-width: 600px; line-height: 1.5; margin-bottom: 32px; }
-
-  .live-link {
-    display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 500; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.1); transition: 0.3s;
-  }
-  .live-link:hover { border-color: var(--accent); color: var(--accent); }
-  .icon-arrow { width: 14px; height: 14px; display: flex; }
-
-  /* --- GRID --- */
-  .grid { display: grid; grid-template-columns: 1fr 340px; gap: 80px; padding-bottom: 100px; }
-
-  /* --- MAIN CONTENT --- */
-  .image-frame {
-    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 10px; margin-bottom: 60px;
-    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  
-  /* Update de style voor de Image component */
-  .detail-img { width: 100%; height: auto; border-radius: 16px; display: block; transition: 0.4s; }
-  .image-frame:hover .detail-img { transform: scale(1.01); }
-
-  .content-sections { display: grid; gap: 60px; }
-  .label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.2); font-weight: 600; margin-bottom: 16px; display: block; }
-  .section-title { font-size: 26px; font-weight: 600; margin-bottom: 24px; }
-  .service-link { display: inline-block; margin-top: 1rem; color: var(--text); text-underline-offset: 4px; }
-  .body-text { font-size: 17px; line-height: 1.8; color: rgba(255,255,255,0.55); }
-
-  .story-card {
-    padding: 32px;
-    border-radius: 24px;
-    border: 1px solid rgba(255,255,255,0.04);
-    border-left: 4px solid var(--accent); 
-    background: linear-gradient(to right, color-mix(in srgb, var(--accent) 5%, transparent), transparent);
-  }
-  .story-text { font-size: 17px; line-height: 1.8; color: rgba(255,255,255,0.6); margin: 0; max-width: 680px; }
-
-  .approach-cards { display: grid; gap: 16px; margin-top: 32px; }
-  .approach-item {
-    background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04); padding: 32px; border-radius: 20px;
-  }
-  .approach-item h3 { font-size: 18px; margin-bottom: 10px; font-weight: 600; color: rgba(255,255,255,0.9); }
-  .approach-item p { font-size: 15px; color: rgba(255,255,255,0.35); margin: 0; line-height: 1.6; }
-
-  /* --- SIDEBAR --- */
-  .sidebar { display: flex; flex-direction: column; gap: 24px; }
-  .glass-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 32px; }
-  .stats-list { display: grid; gap: 28px; }
-  .stat-box { display: flex; align-items: center; gap: 20px; }
-  .stat-icon { width: 24px; height: 24px; display: flex; }
-  .stat-val { font-size: 26px; font-weight: 700; color: #fff; line-height: 1; }
-  .stat-lab { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 6px; }
-
-  .outcome-card {
-    background: linear-gradient(to right, color-mix(in srgb, var(--accent) 8%, transparent), transparent);
-    border: 1px solid rgba(255,255,255,0.05);
-    border-left: 4px solid var(--accent);
-  }
-  .outcome-card p { font-size: 16px; color: rgba(255,255,255,0.7); margin: 0; line-height: 1.6; }
-
-  .info-row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
-  .info-row span { color: rgba(255,255,255,0.25); }
-  .tags-row { flex-wrap: wrap; gap: 8px; padding-top: 16px; border-bottom: none; }
-  .mini-tag { font-size: 11px; background: rgba(255,255,255,0.04); padding: 6px 12px; border-radius: 6px; color: rgba(255,255,255,0.45); }
-
-  .mag { transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
-
-  @media (max-width: 1024px) {
-    .grid { grid-template-columns: 1fr; gap: 60px; }
-    .sidebar { order: -1; }
-    .hero { padding: 80px 0 40px; }
+  .project {padding:clamp(30px,4vw,48px) 0 56px;}
+  header {display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);gap:clamp(28px,4vw,60px);align-items:center;margin:32px 0 clamp(44px,6vw,80px);}
+  a {color:#8ac3ff;}
+  a:hover {color:white;}
+  a:focus-visible {outline:3px solid #78b5ff;outline-offset:4px;}
+  .back {font-size:15px;color:#c5cfe3;}
+  .category {color:#90c5ff;margin:0 0 15px;font-size:15px;font-weight:600;}
+  h1 {margin:0;font-size:clamp(38px,4.35vw,62px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere;}
+  .summary {font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:#d0daeb;margin:20px 0 26px;max-width:42ch;text-wrap:pretty;}
+  .external {display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border:1px solid #418cf1;border-radius:32px;background:#1b407a;color:white;font-size:15px;font-weight:550;}
+  .external:hover {background:#235397;}
+  h2 {margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.18;letter-spacing:-.035em;}
+  .story section {display:grid;grid-template-columns:1fr 2fr;gap:26px;padding:clamp(28px,4vw,52px) 0;border-top:1px solid var(--stroke);}
+  .story p {margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.75;color:#c7d0e0;max-width:64ch;text-wrap:pretty;}
+  .examples {display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 56px;}
+  .examples a {background:#131e34;border:1px solid var(--stroke);border-radius:16px;overflow:hidden;}
+  .examples img {width:100%;height:auto;display:block;}
+  .examples a>span {display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:12px;font-weight:600;}
+  .cta,nav {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  .cta {margin-top:24px;background:linear-gradient(120deg,#1c2546,#10233e);border:1px solid var(--stroke);border-radius:20px;padding:clamp(22px,4vw,46px);}
+  .cta h2 {margin-bottom:14px;}
+  nav {padding-top:36px;font-size:15px;}
+  @media(max-width:930px){header,.story section {grid-template-columns:minmax(0,1fr);} .story section{gap:14px;}}
+  @media(max-width:640px){
+    .project {width:calc(100% - 36px);}
+    .examples {grid-template-columns:minmax(0,1fr);}
+    h1 {font-size:clamp(30px,8.75vw,45px);}
   }
 </style>
