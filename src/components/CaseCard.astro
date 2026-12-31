@@ -9,7 +9,7 @@ const Heading = headingLevel === "h2" ? "h2" : "h3";
     <p class="category">{project.tags}</p>
     <Heading class="title">{project.title}</Heading>
     <p class="summary">{project.description}</p>
-    {project.tools && <p class="tool-list">{project.tools.map(tool => tool.label).join(" · ")}</p>}
+    {project.tools && <p class="tool-list">{new Intl.ListFormat("nl-NL").format(project.tools.map(tool => tool.label))}</p>}
     <span class="more">Bekijk case <span aria-hidden="true">→</span></span>
   </div>
 </a>

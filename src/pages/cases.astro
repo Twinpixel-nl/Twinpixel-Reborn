@@ -60,6 +60,9 @@ const schema = {
   if (filters) {
     filters.hidden = false;
     const buttons = filters.querySelectorAll("button");
+    const images = Array.from(cards, card => card.querySelector("img")).map(img => ({
+      img, original: img?.sizes,
+    }));
     buttons.forEach(button => button.addEventListener("click", () => {
       const type = button.dataset.filter!;
       let count = 0;
@@ -69,6 +72,12 @@ const schema = {
         if (!card.hidden) count++;
       });
       grid?.classList.toggle("single", count === 1);
+      // A single filtered card spans the grid. Pick a sharper screenshot for that layout.
+      images.forEach(({ img, original }, i) => {
+        if (img && original) img.sizes = count === 1 && !cards[i].hidden
+          ? "(max-width: 759px) 86vw, (max-width: 1200px) 44vw, 512px"
+          : original;
+      });
       if (message) message.textContent = count === 1 ? "1 project zichtbaar" : count + " projecten zichtbaar";
     }));
   }
