@@ -7,31 +7,7 @@ import sharp from "sharp";
 import { mkdir, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 
-const projects = {
-  "creationsbyjolan": "https://creationsbyjolan.nl",
-  "corecase": "https://corecase.nl",
-  "stadspartijwageningen": "https://stadspartijwageningen.nl",
-  "tangerine-douhua-e623b8": "https://dewetvanstaal.nl",
-  "verlofrechtenurenwijzigingwur": "https://verlofrechtenurenwijzigingwur.netlify.app",
-  "jrwageningen": "https://jrwageningen.nl",
-  "heldenzorg": "https://heldenzorg.nl",
-  "wurvitaliteitspacttool": "https://wurvitaliteitspacttool.netlify.app",
-  "slotenmakerzonneberg": "https://slotenmakerzonneberg.nl",
-  "voet4u": "https://voet4u.nl",
-  "zonneberg-slotenmaker-wageningen": "https://zonnebergslotenmaker.nl",
-  "meurs-website": "https://meursmetaaldesign.nl",
-  "wurouderschapsverlof": "https://wurouderschapsverlof.netlify.app",
-  "globoplanteswebsite": "https://globoplantes.nl",
-  "bennekamer": "https://debennekamer.nl",
-  "bybrittnails": "https://bybrittnails.nl",
-  "wurketenbepalingstool": "https://wurketenbepalingstool.netlify.app",
-  "bjornos": "https://bjornos.nl",
-  "hettraumavoorbij": "https://hettraumavoorbij.nl",
-  "ssocialmediamanager": "https://socialmediamanager.nl",
-  "vmh": "https://vmh-hbo.nl",
-  "svnull": "https://svnull.nl",
-  "optare": "https://wuroptarerekentool.netlify.app"
-};
+const projects = {"heldenzorg":"https://heldenzorg.nl","corecase":"https://corecase.nl","ssocialmediamanager":"https://socialmediamanager.nl"};
 const dir = "dist/project-review";
 await mkdir(dir, {recursive: true});
 const browser = await puppeteer.launch({
@@ -49,11 +25,19 @@ async function collect() {
     const page = await browser.newPage();
     try {
       await page.emulateMediaFeatures([{name: "prefers-reduced-motion", value:"reduce"}]);
-      const response = await page.goto(url, {waitUntil:"domcontentloaded",timeout:22000});
+      const response = await page.goto(url, {waitUntil:"domcontentloaded",timeout:45000});
       if(!response?.ok()) throw Error("Status " + response?.status());
       if (new URL(page.url()).hostname.replace(/^www\./, "") !== new URL(url).hostname) throw Error("Redirect " + page.url());
       await page.waitForNetworkIdle({timeout:4500}).catch(()=>{});
       await new Promise(resolve=>setTimeout(resolve,2000));
+      const decline = await page.$('button');
+      for (const el of decline) {
+        if (/^(weigeren|weiger|alleen noodzakelijk|afwijzen)$/i.test(await el.evaluate(b=>b.innerText.trim()))) {
+          await el.click();
+          await new Promise(resolve=>setTimeout(resolve,700));
+          break;
+        }
+      }
       const image = await page.screenshot({type:"png"});
       await sharp(image).webp({quality:91}).toFile(dir + "/" + name + ".webp");
       const title=await page.title();
