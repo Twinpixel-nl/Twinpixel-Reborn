@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Expertise from "../components/Expertise.astro";
 import CasesPreview from "../components/CasesPreview.astro";
+import ProjectExperience from "../components/ProjectExperience.astro";
 
 const mapsUrl =
   "https://www.google.com/maps/place/Twinpixel/@51.980899,5.6787299,17z/data=!4m8!3m7!1s0xa7b2749962b349e7:0x556d7170e66ed503!8m2!3d51.980899!4d5.6813048!9m1!1b1!16s%2Fg%2F11x0p6wbdm?entry=ttu";
@@ -11,7 +12,7 @@ const reviews = [
   {
     text: "TwinPixel heeft mijn verwachtingen overtroffen. Prachtige website opgeleverd binnen een week! De website is snel, gebruiksvriendelijk en ziet er fantastisch uit.",
     author: "Harvey Meurs",
-    company: "Eigenaar, Wetvanstaal",
+    company: "Eigenaar, De Wet van Staal",
   },
   {
     text: "Nieuwe website laten maken en geweldig geholpen. Niks is teveel en alles wordt snel aangepast. Ze denken goed mee en geven eerlijke adviezen. Top samenwerking!",
@@ -21,7 +22,7 @@ const reviews = [
   {
     text: "Professionele hulp bij mijn eerste website. Goede feedbackmomenten en duidelijke uitleg over keuzes. Ze nemen de tijd om alles goed uit te leggen en staan altijd klaar voor vragen.",
     author: "Britt Leander",
-    company: "Eigenaar, ByBrittNails",
+    company: "Eigenaar, By Britt Nails",
   },
   {
     text: "Super fijne samenwerking met TwinPixel. Snelle levering, goede service, hoge kwaliteit en persoonlijke aanpak. Voor maatwerk ben je hier aan het juiste adres.",
@@ -186,75 +187,40 @@ const faqSchema = {
 
   <Expertise />
   
-<!-- REVIEWS SECTION -->
-<section class="section reviews reviews-marquee slide-in-up" aria-label="Klantreviews">
+<section class="section reviews slide-in-up" aria-labelledby="review-title">
   <div class="container">
     <div class="reviews-header center">
       <p class="kicker">Reviews</p>
-      <h2 class="h2">Wat klanten zeggen</h2>
+      <h2 class="h2" id="review-title">Wat klanten zeggen</h2>
       <p class="lead">Reviews op ons Google-bedrijfsprofiel.</p>
     </div>
 
     <div class="marquee">
       <div class="marquee-track">
-        <!-- Track A -->
-        <div class="track">
-          {reviews.map((review) => (
-            <a
-              class="review-card"
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Lees review van ${review.author} op Google`}
-            >
-              <div class="review-stars">★★★★★</div>
-              <div class="review-content">
+        {[false, true].map((copy) => (
+          <div class="track" aria-hidden={copy ? "true" : undefined}>
+            {reviews.map((review) => (
+              <a class="review-card" href={mapsUrl} target="_blank" rel="noopener noreferrer"
+                tabindex={copy ? -1 : undefined}>
+                <div class="review-stars" aria-label="5 sterren">★★★★★</div>
                 <blockquote class="review-text">{review.text}</blockquote>
-              </div>
-              <div class="review-author">
-                <span class="author-name">{review.author}</span>
-                <span class="author-company">{review.company}</span>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <!-- Track B -->
-        <div class="track" aria-hidden="true">
-          {reviews.map((review) => (
-            <a
-              class="review-card"
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabindex="-1"
-              aria-label={`Lees review van ${review.author} op Google`}
-            >
-              <div class="review-stars">★★★★★</div>
-              <div class="review-content">
-                <blockquote class="review-text">{review.text}</blockquote>
-              </div>
-              <div class="review-author">
-                <span class="author-name">{review.author}</span>
-                <span class="author-company">{review.company}</span>
-              </div>
-            </a>
-          ))}
-        </div>
+                <div class="review-author">
+                  <span class="author-name">{review.author}</span>
+                  <span class="author-company">{review.company}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
-
     <div class="reviews-cta center">
       <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="reviews-note">
-        Bekijk alle 5-sterren reviews op Google Maps →
+        Bekijk alle reviews op Google Maps →
       </a>
     </div>
   </div>
 </section>
-
-
-
-
 
   <section class="section packages" aria-label="Pakketten">
     <div class="container">
@@ -319,13 +285,13 @@ const faqSchema = {
   <div class="container">
     <div class="clients-header">
       <p class="kicker">Samenwerkingen</p>
-      <h2 class="h2">Vertrouwd door organisaties als</h2>
+      <h2 class="h2">Vertrouwd door</h2>
       <p class="lead small">
-        We werken voor bedrijven en organisaties in Wageningen en de regio. Daardoor begrijpen we de lokale context, kunnen we snel schakelen en bouwen we websites die passen bij de ambitie van ondernemers in de Foodvalley.
+        Vanuit Wageningen bouwen we websites en webapps voor bedrijven en organisaties in de Foodvalley en daarbuiten.
       </p>
     </div>
 
-    <div class="logo-row" aria-label="Logos van samenwerkingen">
+    <div class="logo-row" aria-label="Logo’s van opdrachtgevers">
       <div class="logo-item" title="Wageningen University & Research">
         <img loading="lazy" decoding="async" src="/logos/wur-logo.webp" alt="Wageningen University &amp; Research" class="client-logo" />
       </div>
@@ -334,9 +300,9 @@ const faqSchema = {
         <img loading="lazy" decoding="async" src="/logos/Logo-wageningen.webp" alt="Gemeente Wageningen" class="client-logo client-logo-lg" />
       </div>
     </div>
+    <ProjectExperience />
   </div>
 </section>
-
 
   <section class="section faq slide-in-up" aria-label="Veelgestelde vragen">
     <div class="container">
@@ -685,14 +651,14 @@ const faqSchema = {
 
 /* Clients */
 .clients {
-  padding: 120px 0;
+  padding: 72px 0 42px;
   border-top: 1px solid var(--stroke);
   background: radial-gradient(circle at 50% 0%, rgba(47, 137, 255, 0.03), transparent 70%);
 }
 
 .clients-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 38px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -701,8 +667,8 @@ const faqSchema = {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 100px;
-  max-width: 900px;
+  gap: clamp(24px, 6vw, 78px);
+  max-width: 660px;
   margin: 0 auto;
 }
 
@@ -710,16 +676,12 @@ const faqSchema = {
   flex: 1;
   display: flex;
   justify-content: center;
-  filter: grayscale(1) brightness(1.5);
-  opacity: 0.5;
+  filter: brightness(0) invert(1);
+  opacity: .8;
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.logo-item:hover {
-  filter: grayscale(0) brightness(1);
-  opacity: 1;
-  transform: translateY(-5px);
-}
+.logo-item:hover {opacity:1;}
 
 .client-logo {
   width: auto;
@@ -730,11 +692,7 @@ const faqSchema = {
   transition: all 0.4s ease;
 }
 
-.client-logo-lg {
-  max-width: 240px !important;
-  max-height: 75px !important;
-  transform: scale(1.15);
-}
+.client-logo-lg {max-width:215px;max-height:68px;}
 
 /* FAQ */
 .faq-accordion {
@@ -886,14 +844,9 @@ const faqSchema = {
     grid-template-columns: 1fr 1fr;
   }
 
-  .logo-row {
-    flex-direction: column;
-    gap: 60px;
-  }
-
-  .client-logo {
-    max-width: 140px;
-  }
+  .logo-item {min-width:0;}
+  .client-logo {max-width:min(100%,160px);max-height:52px;}
+  .client-logo-lg {max-width:min(100%,190px);}
 }
 
 
@@ -918,61 +871,59 @@ const faqSchema = {
     transition: none;
   }
 
-  .marquee-track {
-    animation: none;
-  }
 }
 
-/* 1. De grote onderlijn bij de sectie titel */
-  .reviews-header .h2 {
-    display: inline-block;
-    padding-bottom: 20px;
-    
-    margin-bottom: 20px;
-  }
-
-  /* 2. De Marquee container fix (voorkomt afsnijden bovenkant) */
+  .reviews-header .lead {margin:14px 0 0;}
   .marquee {
-    position: relative;
-    overflow: hidden;
-    margin-top: 40px;
-    padding: 20px 0 30px; /* Ruimte voor de kaart om omhoog te 'bouncen' */
-    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    overflow:hidden;
+    margin-top:18px;
+    padding:20px 0 30px;
+    mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);
   }
-
   .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: reviews-marquee 35s linear infinite;    
+    --lap: 60s;
+    display:flex;
+    width:max-content;
+    animation:reviews-marquee var(--lap) linear infinite;
   }
-
-.reviews-cta {
-  margin-top: 1px; /* Dit duwt de lijn weg van de marquee container */
-  border-top: 1px solid rgba(255, 255, 255, 0.08); /* Dit is de lijn die je ziet */
-  padding-top: 2rem;
-  text-align: center;
-}
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
   .track {
-    display: flex;
-    gap: 30px;
-    padding-right: 30px;
+    display:flex;
+    flex:none;
+    gap:30px;
+    padding-right:30px;
   }
-
+  /* Two equal tracks, including their trailing gap, make the loop seamless. */
   @keyframes reviews-marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {transform:translate3d(0,0,0);}
+    to {transform:translate3d(-50%,0,0);}
   }
-
+  @media(max-width:768px) {
+    .marquee-track {--lap:48s;}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    /* Only the continuous review strip is exempt from the global one-frame rule. */
+    .reviews .marquee-track {
+      animation-duration:var(--lap) !important;
+      animation-iteration-count:infinite !important;
+    }
+  }
+  @media (hover: hover) {
+    .marquee:hover .marquee-track {animation-play-state:paused;}
+  }
+  .marquee:has(:focus-visible) .marquee-track,
+  .marquee:active .marquee-track {animation-play-state:paused;}
+  .reviews-cta {
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:24px;
+  }
+  .reviews-note {color:#b4d2ff;font-size:15px;}
+  .reviews-note:hover {text-decoration:underline;}
   /* 3. DE REVIEW CARD (Langer, minder hoog) */
   .review-card {
     width: 600px; /* Lekker breed */
     flex-shrink: 0;
-    display: block;
+    display: flex;
+    flex-direction: column;
     text-decoration: none;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -999,7 +950,7 @@ const faqSchema = {
 
   /* Quotes aan de zijkant */
   .review-text {
-    margin: 0 0 25px 0;
+    margin: 0 0 22px;
     color: rgba(255, 255, 255, 0.92);
     font-size: 1.05rem;
     line-height: 1.6;
@@ -1026,7 +977,7 @@ const faqSchema = {
     display: flex;
     align-items: baseline;
     gap: 10px;
-   margin-top: 20px;
+    margin-top: auto;
   }
 
   .author-name {
@@ -1037,7 +988,7 @@ const faqSchema = {
 
   .author-company {
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.68);
   }
 
   /* Mobiele fix */
@@ -1045,6 +996,7 @@ const faqSchema = {
     .review-card { width: 85vw; padding: 25px; }
     .review-author { flex-direction: column; gap: 4px; }
   }
+
   .process-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -1,0 +1,61 @@
+---
+const projects = [
+  {
+    name: "Sterco",
+    title: "Stamgegevens in Power Apps",
+    text: "Twan bouwde een app waarmee medewerkers stamgegevens beheren en gestructureerd invoeren voor SAP.",
+    icon: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 9h18M8 9v11m3-5 2 2 4-4",
+  },
+  {
+    name: "Tearfund",
+    title: "Datawarehouse in Azure",
+    text: "Twan werkte mee aan een datawarehouse dat gegevens uit meerdere systemen samenbrengt voor dashboards en rapportages.",
+    icon: "M20 5.5c0 1.93-3.58 3.5-8 3.5s-8-1.57-8-3.5S7.58 2 12 2s8 1.57 8 3.5Zm0 0v13c0 1.93-3.58 3.5-8 3.5s-8-1.57-8-3.5v-13M4 12c0 1.93 3.58 3.5 8 3.5s8-1.57 8-3.5",
+  },
+  {
+    name: "HSO",
+    title: "AI in Microsoft Dynamics",
+    text: "Twan ontwikkelde een afwegingskader waarmee consultants beoordelen wanneer Copilot of een AI-agent past bij een klantvraag.",
+    icon: "M12 2 6 8l6 6 6-6-6-6Zm-6 6H3v9h3m12-9h3v9h-3M4 17v4h4v-4H4Zm12 0v4h4v-4h-4Z",
+  },
+];
+---
+<section class="experience" aria-labelledby="stageprojecten">
+  <div class="heading">
+    <h2 id="stageprojecten">Stageprojecten van Twan</h2>
+    <a href="https://www.linkedin.com/in/twan-meurs/" target="_blank" rel="noopener noreferrer">
+      Twan op LinkedIn <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="examples">
+    {projects.map(({name, title, text, icon}) => (
+      <article>
+        <div class="company">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon}/></svg>
+          {name}
+        </div>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .experience {text-align:left;margin-top:clamp(38px,5vw,64px);padding-top:clamp(26px,3vw,38px);border-top:1px solid var(--stroke);}
+  .heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px;}
+  h2 {margin:0;font-size:clamp(23px,2.4vw,30px);letter-spacing:-.03em;line-height:1.2;}
+  a {font-size:14px;color:#8dc2ff;}
+  a:hover {color:white;}
+  .examples {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);}
+  article+article {border-left:1px solid var(--stroke);padding-left:clamp(20px,3vw,36px);}
+  .company {display:flex;align-items:center;gap:10px;font-weight:600;color:#94c8ff;font-size:15px;}
+  h3 {margin:12px 0 8px;font-size:clamp(17px,1.55vw,20px);letter-spacing:-.025em;line-height:1.25;text-wrap:balance;}
+  p {margin:0;color:#bdc9dc;line-height:1.6;font-size:15px;text-wrap:pretty;}
+  @media(max-width:800px){
+    .examples {grid-template-columns:1fr;}
+    article+article {border-left:0;padding:20px 0 0;border-top:1px solid var(--stroke);}
+    h3 {margin:8px 0 6px;}
+  }
+</style>
