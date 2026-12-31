@@ -21,7 +21,7 @@ const schema = {
   },
 };
 ---
-<BaseLayout breadcrumb="Cases" title="Ons werk | Webdesign en webapps uit Wageningen | TwinPixel"
+<BaseLayout breadcrumb="Cases" title="Webdesign, huisstijlen en webapps | TwinPixel Wageningen"
   description="Bekijk het werk van TwinPixel uit Wageningen. Ontdek hoe we websites, huisstijlen en webapps maakten voor onder meer HeldenZorg, WUR en Meurs Metaaldesign."
   schema={schema}>
   <section class="projects container" aria-labelledby="cases-title">
@@ -32,7 +32,7 @@ const schema = {
       </div>
       <div class="filters" role="group" aria-label="Filter op type werk" hidden>
         {filters.map((label, index) => (
-          <button type="button" aria-pressed={index === 0 ? "true" : "false"} data-filter={label}>
+          <button type="button" id={label.toLowerCase()} aria-pressed={index === 0 ? "true" : "false"} data-filter={label}>
             {label}
           </button>
         ))}
@@ -66,7 +66,7 @@ const schema = {
     const images = Array.from(cards, card => card.querySelector("img")).map(img => ({
       img, original: img?.sizes,
     }));
-    buttons.forEach(button => button.addEventListener("click", () => {
+    function applyFilter(button: HTMLButtonElement) {
       const type = button.dataset.filter!;
       if (experience) experience.hidden = type !== "Webapps";
       let count = 0;
@@ -83,7 +83,16 @@ const schema = {
           : original;
       });
       if (message) message.textContent = count === 1 ? "1 project zichtbaar" : count + " projecten zichtbaar";
+    }
+    const fromHash = () => applyFilter(Array.from(buttons).find(b => b.id === location.hash.slice(1)) ?? buttons[0]);
+    buttons.forEach(button => button.addEventListener("click", () => {
+      applyFilter(button);
+      const url = new URL(location.href);
+      url.hash = button === buttons[0] ? "" : button.id;
+      history.replaceState(history.state, "", url);
     }));
+    if (location.hash) fromHash();
+    window.addEventListener("hashchange", fromHash);
   }
 </script>
 
@@ -94,7 +103,7 @@ const schema = {
   h1 span {color:var(--brand);}
   header p {margin:16px 0 0;color:#c3cee4;font-size:clamp(16px,1.35vw,18px);line-height:1.6;text-wrap:pretty;}
   .filters:not([hidden]) {display:flex;flex-wrap:wrap;gap:6px;}
-  button {border-radius:30px;border:1px solid #ffffff25;background:#ffffff04;color:#c9d4e7;font:inherit;font-size:14px;padding:10px 16px;cursor:pointer;}
+  button {scroll-margin-top:260px;border-radius:30px;border:1px solid #ffffff25;background:#ffffff04;color:#c9d4e7;font:inherit;font-size:14px;padding:10px 16px;cursor:pointer;}
   button:hover {border-color:#85b4ff;color:white;}
   button:focus-visible {outline:2px solid #85b4ff;outline-offset:2px;}
   button[aria-pressed=true] {border-color:#418cf1;background:#1b407a;color:white;}

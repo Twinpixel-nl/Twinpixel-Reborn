@@ -297,7 +297,8 @@ const pricePrefix = item.costs.isStartingAt === false ? "" : "Vanaf ";
         )}
 
         <div class="actions">
-          <Button href="/cases/" variant="primary" label="Bekijk cases" />
+          <Button href={item.slug === "brand-basis" ? "/cases/#huisstijl" : "/cases/"}
+            variant="primary" label={item.slug === "brand-basis" ? "Bekijk alle huisstijlen" : "Bekijk cases"} />
           <Button href="/contact/" variant="secondary" label="Vraag een kennismaking aan" />
         </div>
 
