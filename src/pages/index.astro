@@ -291,11 +291,11 @@ const faqSchema = {
     </div>
 
     <div class="logo-row" aria-label="Logo’s van opdrachtgevers">
-      <div class="logo-item" title="Wageningen University & Research">
+      <div class="logo-item">
         <img loading="lazy" decoding="async" src="/logos/wur-logo.webp" alt="Wageningen University &amp; Research" class="client-logo" />
       </div>
 
-      <div class="logo-item" title="Gemeente Wageningen">
+      <div class="logo-item">
         <img loading="lazy" decoding="async" src="/logos/Logo-wageningen.webp" alt="Gemeente Wageningen" class="client-logo client-logo-lg" />
       </div>
     </div>
@@ -676,10 +676,7 @@ const faqSchema = {
   justify-content: center;
   filter: brightness(0) invert(1);
   opacity: .8;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
-
-.logo-item:hover {opacity:1;}
 
 .client-logo {
   width: auto;
@@ -687,7 +684,6 @@ const faqSchema = {
   max-width: 180px;
   max-height: 50px;
   object-fit: contain;
-  transition: all 0.4s ease;
 }
 
 .client-logo-lg {max-width:215px;max-height:68px;}
