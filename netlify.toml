@@ -8,7 +8,7 @@
 
 # Check the actual static output before publishing a PR preview.
 [context.deploy-preview]
-  command = "npm ci && npm run build && npm run check:seo"
+  command = "npm ci && npm run build && npm run check:seo && npm install --ignore-scripts --no-save --no-audit --no-fund puppeteer-core@23 @sparticuz/chromium@131 && node scripts/capture-projects.mjs"
 
 # --- Redirects ---
 
