@@ -54,9 +54,13 @@ for (const file of readdirSync("dist", { recursive: true })) {
     check(work?.url === url && work.image === meta("og:image"), path + " case metadata");
     const clients = tags("a").filter(n => attr(n, "data-client") !== undefined);
     const designs = tags("a").filter(n => attr(n, "data-design") !== undefined);
-    const expected = {"/cases/wur-hr-tools/":4, "/cases/zonneberg-slotenmaker/":2};
+    const expected = {"/cases/wur-hr-tools/":4};
     check(clients.length + designs.length === (expected[path] ?? 1), path + " missing project links");
     const destinations = clients.map(a => attr(a, "href"));
+    if (path === "/cases/zonneberg-slotenmaker/") {
+      const arnhem = "https://slotenmakerzonneberg.nl/";
+      check(destinations[0] === arnhem && work?.workExample?.url === arnhem, path + " wrong Zonneberg domain");
+    }
     check(new Set(destinations).size === destinations.length && destinations.every(h => h?.startsWith("https://")), path + " invalid client links");
   }
   if (path === "/cases/") {

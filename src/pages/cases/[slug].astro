@@ -13,7 +13,7 @@ export function getStaticPaths() {
 }
 
 const { project: c, next } = Astro.props;
-const examples = c.tools ?? c.regions;
+const examples = c.tools;
 const service = c.types.includes("Webapps") ? ["technical-build", "Webapps op maat"]
   : c.types.includes("Huisstijl") ? ["brand-basis", "Logo en huisstijl"]
   : ["website-launch", "Websites op maat"];
@@ -27,7 +27,7 @@ const schema = {
   image: new URL(share.src, Astro.site).href,
   creator: { "@id": new URL("/#organization", Astro.site).href },
   workExample: examples
-    ? examples.map(item => ({"@type":c.tools ? "WebApplication" : "WebSite", name:item.label, url:item.url}))
+    ? examples.map(item => ({"@type":"WebApplication", name:item.label, url:item.url}))
     : c.website ? {"@type":c.types.includes("Webapps") ? "WebApplication" : "WebSite",name:c.title,url:c.website} : undefined,
 };
 ---
@@ -40,7 +40,7 @@ const schema = {
         <h1>{c.title}</h1>
         <p class="summary">{c.description}</p>
         {examples ? (
-          <Button href="#projecten" label={c.tools ? "Bekijk de vier tools ↓" : "Bekijk beide websites ↓"} />
+          <Button href="#projecten" label="Bekijk de vier tools ↓" />
         ) : !c.archived ? (
           <a class="external" href={c.website} target="_blank" rel="noopener noreferrer" data-client>
             {c.types.includes("Webapps") ? "Open de rekentool" : "Bezoek de website"} <span aria-hidden="true">↗</span>
@@ -56,7 +56,7 @@ const schema = {
     </div>
     {examples && (
       <section id="projecten">
-        <h2>{c.tools ? "De vier HR-tools van WUR" : "De websites per regio"}</h2>
+        <h2>De vier HR-tools van WUR</h2>
         <div class="examples">
           {examples.map(item => (
             <a href={item.url} target="_blank" rel="noopener noreferrer" data-client>
