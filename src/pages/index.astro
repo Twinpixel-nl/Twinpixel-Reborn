@@ -907,6 +907,9 @@ const faqSchema = {
       animation-iteration-count:infinite !important;
     }
   }
+  @media (hover: hover) {
+    .marquee:hover .marquee-track {animation-play-state:paused;}
+  }
   .marquee:has(:focus-visible) .marquee-track,
   .marquee:active .marquee-track {animation-play-state:paused;}
   .reviews-cta {
