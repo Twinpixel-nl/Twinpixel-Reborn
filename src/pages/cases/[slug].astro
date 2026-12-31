@@ -18,7 +18,7 @@ const service = c.types.includes("Webapps") ? ["technical-build", "Webapps op ma
   : c.types.includes("Huisstijl") ? ["brand-basis", "Logo en huisstijl"]
   : ["website-launch", "Websites op maat"];
 const share = await getImage({src:c.image, width:1200, format:"jpg", quality:86});
-const description = `Bekijk het project van TwinPixel voor ${c.title}. ${c.description}`;
+const description = c.metaDescription;
 const schema = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
@@ -49,6 +49,11 @@ const schema = {
       </div>
       <ProjectScreen project={c} large loading="eager" />
     </header>
+    <div class="story">
+      {[[ "De vraag", c.question ],[ "Onze aanpak", c.approach ],[ "Het resultaat", c.outcome ]].map(([heading, copy])=>(
+        <section><h2>{heading}</h2><p>{copy}</p></section>
+      ))}
+    </div>
     {examples && (
       <section id="projecten">
         <h2>{c.tools ? "De vier HR-tools van WUR" : "De websites per regio"}</h2>
@@ -63,11 +68,6 @@ const schema = {
         </div>
       </section>
     )}
-    <div class="story">
-      {[[ "De vraag", c.question ],[ "Onze aanpak", c.approach ],[ "Het resultaat", c.outcome ]].map(([heading, copy])=>(
-        <section><h2>{heading}</h2><p>{copy}</p></section>
-      ))}
-    </div>
     <div class="cta">
       <div>
         <h2>Ook een project in gedachten?</h2>
@@ -97,6 +97,7 @@ const schema = {
   h2 {margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.18;letter-spacing:-.035em;}
   .story section {display:grid;grid-template-columns:1fr 2fr;gap:26px;padding:clamp(28px,4vw,52px) 0;border-top:1px solid var(--stroke);}
   .story p {margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.75;color:#c7d0e0;max-width:64ch;text-wrap:pretty;}
+  #projecten {border-top:1px solid var(--stroke);padding-top:clamp(28px,4vw,52px);}
   .examples {display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 56px;}
   .examples a {background:#131e34;border:1px solid var(--stroke);border-radius:16px;overflow:hidden;}
   .examples img {width:100%;height:auto;display:block;}

@@ -4,7 +4,7 @@ const { project, large = false, loading = "lazy" } = Astro.props;
 ---
 <div class:list={["stage", { large }]} style={`--tint:${project.color}`}>
   <div class="window">
-    <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    {!project.archived && <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>}
     <Image src={project.image} alt={project.imageAlt} class="shot" loading={loading}
       fetchpriority={large ? "high" : "auto"}
       widths={large ? [480, 768, 1080, 1440] : [360, 540, 760, 1080]}

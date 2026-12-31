@@ -27,6 +27,7 @@ export const cases = [
     slug: "heldenzorg",
     title: "HeldenZorg",
     seoTitle: "Website voor teamtrainingen van HeldenZorg",
+    metaDescription: "Hoe vind je als zorgteam een passende training? Bekijk hoe TwinPixel het aanbod, de trainers en ervaringen samenbracht op de website van HeldenZorg.",
     description: "Een trainingswebsite voor zorgteams die onder druk samenwerken.",
     tags: "Webdesign · Zorg",
     types: [
@@ -45,6 +46,7 @@ export const cases = [
     slug: "wur-hr-tools",
     title: "WUR HR-tools",
     seoTitle: "Vier HR-tools voor Wageningen University & Research",
+    metaDescription: "Voor Wageningen University & Research bouwde TwinPixel vier HR-tools. Bekijk de tools voor verlof, ketenbepaling en het vitaliteitspact.",
     description: "Vier tools voor vragen over verlof, tijdelijke contracten en het vitaliteitspact.",
     tags: "Webapps · HR",
     types: [
@@ -84,6 +86,7 @@ export const cases = [
     slug: "meurs-metaaldesign",
     title: "Meurs Metaaldesign",
     seoTitle: "Portfoliowebsite voor Meurs Metaaldesign",
+    metaDescription: "Bekijk hoe TwinPixel het maatwerk van Harvey Meurs online laat zien. Van stalen pergola’s en buitenkeukens tot de werkwijze van Meurs Metaaldesign.",
     description: "Een portfolio voor het metalen maatwerk van Harvey Meurs, van pergola tot buitenkeuken.",
     tags: "Webdesign · Portfolio",
     types: [
@@ -102,6 +105,7 @@ export const cases = [
     slug: "globoplantes",
     title: "Glob’O’Plantes",
     seoTitle: "Meertalige website voor Glob’O’Plantes",
+    metaDescription: "Voor plantenexporteur Glob’O’Plantes bouwde TwinPixel een website in vier talen, met een directe link naar de webshop voor inkopers in Europa.",
     description: "Een viertalige website voor een plantenexporteur met klanten in heel Europa.",
     tags: "Webdesign · Meertalig",
     types: [
@@ -119,6 +123,7 @@ export const cases = [
     slug: "corecase",
     title: "CoreCase",
     seoTitle: "Website voor leiderschap en teams van CoreCase",
+    metaDescription: "Bekijk hoe TwinPixel de website van CoreCase indeelde rond vijf thema’s, met ruimte voor artikelen over leiderschap, teams en verandering.",
     description: "Een website over leiderschap en teamontwikkeling met een eigen plek voor artikelen.",
     tags: "Webdesign · Organisatieontwikkeling",
     types: [
@@ -136,7 +141,8 @@ export const cases = [
     slug: "by-britt-nails",
     title: "By Britt Nails",
     seoTitle: "Website voor By Britt Nails in Wageningen",
-    description: "Een nagelstudio in Wageningen waar je vooraf stijlen, behandelingen en prijzen bekijkt.",
+    metaDescription: "Voor nagelstudio By Britt Nails in Wageningen combineerde TwinPixel een portfolio met informatie over BIAB, nail art, behandelingen en prijzen.",
+    description: "Een portfolio met nail art, behandelingen en prijzen voor een Wageningse nagelstudio.",
     tags: "Webdesign · Wageningen",
     types: [
       "Websites"
@@ -153,6 +159,7 @@ export const cases = [
     slug: "de-bennekamer",
     title: "De Bennekamer",
     seoTitle: "Website voor vergaderlocatie De Bennekamer",
+    metaDescription: "Bekijk hoe TwinPixel de sfeer van vergaderlocatie De Bennekamer in Bennekom online laat zien, met praktische informatie, tarieven en offerteaanvragen.",
     description: "Een kijkje in een landelijke vergaderlocatie aan de rand van de Veluwe.",
     tags: "Webdesign · Bennekom",
     types: [
@@ -170,6 +177,7 @@ export const cases = [
     slug: "zonneberg-slotenmaker",
     title: "Zonneberg Slotenmaker",
     seoTitle: "Websites voor Zonneberg in Wageningen en Arnhem",
+    metaDescription: "Voor Zonneberg bouwde TwinPixel twee regionale websites. Bekijk hoe klanten in Wageningen en Arnhem de juiste dienst en het lokale telefoonnummer vinden.",
     description: "Twee regionale websites voor wie een slotenmaker zoekt in Wageningen of Arnhem.",
     tags: "Webdesign · Lokale SEO",
     types: [
@@ -198,6 +206,7 @@ export const cases = [
     slug: "jongerenraad-wageningen",
     title: "Jongerenraad Wageningen",
     seoTitle: "Huisstijl en website voor Jongerenraad Wageningen",
+    metaDescription: "Van een nieuw logo tot een plek om ideeën te delen. Bekijk de huisstijl en website die TwinPixel maakte voor de Jongerenraad Wageningen.",
     description: "Een eigen gezicht en een plek waar jongeren ideeën voor Wageningen kunnen delen.",
     tags: "Huisstijl · Webdesign",
     types: [
@@ -216,6 +225,7 @@ export const cases = [
     slug: "wur-optare",
     title: "WUR Optare",
     seoTitle: "Optare rekentool voor WUR in Wageningen",
+    metaDescription: "Met de Optare-tool van TwinPixel kunnen WUR-medewerkers keuzes voor reiskosten, fiets, extra verlof en vakbondscontributie doorrekenen.",
     description: "Een rekentool waarmee WUR-medewerkers keuzes in hun arbeidsvoorwaarden verkennen.",
     tags: "Webapp · HR",
     types: [
@@ -233,6 +243,7 @@ export const cases = [
     slug: "creations-by-jolan",
     title: "Creations by Jolan",
     seoTitle: "Online catalogus voor Creations by Jolan",
+    metaDescription: "Bekijk hoe de catalogus van Creations by Jolan werkt. TwinPixel gaf nieuwe collecties en aanvragen voor eerdere hobbyartikelen elk een eigen plek.",
     description: "Een online catalogus voor stempels, papier en creatieve materialen uit eerdere collecties.",
     tags: "Webdesign · Catalogus",
     types: [
@@ -250,6 +261,7 @@ export const cases = [
     slug: "de-wet-van-staal",
     title: "De Wet van Staal",
     seoTitle: "Website voor technisch vakwerk van De Wet van Staal",
+    metaDescription: "Voor De Wet van Staal bracht TwinPixel technisch onderhoud, reparaties en laswerk samen op een zakelijke website met werkvoorbeelden van Harvey Meurs.",
     description: "Een zakelijke website voor technisch onderhoud, reparaties en laswerk.",
     tags: "Webdesign · Techniek",
     types: [
@@ -267,6 +279,7 @@ export const cases = [
     slug: "hettraumavoorbij",
     title: "Het Trauma Voorbij",
     seoTitle: "Online leeromgeving voor Het Trauma Voorbij",
+    metaDescription: "Bekijk hoe TwinPixel voor Het Trauma Voorbij het openbare aanbod en de online leeromgeving voor deelnemers met elkaar verbond.",
     description: "Een online community met informatie en videolessen voor volwassenen met een complexe jeugd.",
     tags: "Webdesign · Online leren",
     types: [
@@ -284,6 +297,7 @@ export const cases = [
     slug: "stadspartij-wageningen",
     title: "Stadspartij Wageningen",
     seoTitle: "Website voor Stadspartij Wageningen",
+    metaDescription: "Op de website van Stadspartij Wageningen komen lokaal nieuws, fractieleden en verkiezingen samen. Bekijk het ontwerp en de aanpak van TwinPixel.",
     description: "Lokaal nieuws, de fractie en het verkiezingsprogramma op één plek.",
     tags: "Webdesign · Lokale politiek",
     types: [
@@ -301,6 +315,7 @@ export const cases = [
     slug: "voet4u",
     title: "Voet 4 U",
     seoTitle: "Website voor voetreflexpraktijk Voet 4 U in Randwijk",
+    metaDescription: "Voor de praktijk van Voet 4 U in Randwijk maakte TwinPixel een website met informatie over voetreflextherapie, andere behandelingen en tarieven.",
     description: "Een praktijkwebsite voor voetreflextherapie in Randwijk, met behandelingen en tarieven.",
     tags: "Webdesign · Praktijk",
     types: [
@@ -318,6 +333,7 @@ export const cases = [
     slug: "social-media-manager",
     title: "Social Media Manager",
     seoTitle: "Logo, huisstijl en website voor Social Media Manager",
+    metaDescription: "Bekijk het oorspronkelijke ontwerp van TwinPixel voor Social Media Manager, van de eerste keuzes voor logo en typografie tot de complete website.",
     description: "Van logo en huisstijlgids tot een website voor professioneel socialmediabeheer.",
     tags: "Huisstijl · Webdesign · Archief",
     types: [
@@ -336,6 +352,7 @@ export const cases = [
     slug: "bjornos",
     title: "BJORNOS",
     seoTitle: "Artiestenwebsite voor house-dj BJORNOS uit Utrecht",
+    metaDescription: "Voor de Utrechtse house-dj BJORNOS bouwde TwinPixel een artiestenwebsite waarop organisatoren sets kunnen beluisteren en een boeking kunnen aanvragen.",
     description: "Een artiestenwebsite voor een Utrechtse house-dj, met sets en boekingen.",
     tags: "Webdesign · Muziek",
     types: [
@@ -353,6 +370,7 @@ export const cases = [
     slug: "sv-null",
     title: "s.v. NULL",
     seoTitle: "Website voor studievereniging NULL in Ede",
+    metaDescription: "Bekijk de website van s.v. NULL, de studievereniging voor HBO-ICT aan de CHE in Ede. TwinPixel gaf de kalender, leden en partners een eigen plek.",
     description: "Een verenigingswebsite voor de studenten van HBO-ICT aan de CHE in Ede.",
     tags: "Webdesign · Onderwijs",
     types: [
