@@ -140,10 +140,25 @@ const extras: Record<string, Extras> = {
 };
 
 const currentExtras: Extras = extras[item.slug] ?? { examples: [], faq: [] };
+const service = {
+  "brand-basis": "Logo en huisstijl laten ontwerpen in Wageningen",
+  "website-launch": "Bedrijfswebsite op maat | Website Launch",
+  "technical-build": "Webapplicaties en rekentools op maat",
+}[item.slug] ?? item.title;
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: item.title,
+  description: item.intro,
+  serviceType: service.split(" | ")[0],
+  url: new URL(`/expertise/${item.slug}/`, Astro.site).href,
+  provider: { "@id": new URL("/#organization", Astro.site).href },
+};
+
 const pricePrefix = item.costs.isStartingAt === false ? "" : "Vanaf ";
 ---
 
-<BaseLayout title={`Twinpixel | ${item.title}`} description={item.intro}>
+<BaseLayout title={service} description={item.intro} schema={serviceSchema} breadcrumb={item.title}>
   <section class:list={["band", item.chipClass]} style={`--accent:${item.accent};`}>
     <div class="container band-inner">
       <div class="left">
@@ -269,16 +284,25 @@ const pricePrefix = item.costs.isStartingAt === false ? "" : "Vanaf ";
         )}
 
         {item.slug === "website-launch" && (
-          <p class="p"><a class="backlink" href="/expertise#onderhoud">Bekijk hosting en onderhoud →</a></p>
+          <>
+            <p class="p"><a class="backlink" href="/website-laten-maken-wageningen/">Website laten maken in Wageningen →</a></p>
+            <p class="p"><a class="backlink" href="/expertise/#onderhoud">Bekijk hosting en onderhoud →</a></p>
+          </>
+        )}
+        {item.slug === "technical-build" && (
+          <p class="p"><a class="backlink" href="/cases/wur-hr-tools/">Bekijk de HR-tools voor WUR →</a></p>
+        )}
+        {item.slug === "brand-basis" && (
+          <p class="p"><a class="backlink" href="/cases/jongerenraad-wageningen/">Huisstijl voor Jongerenraad Wageningen →</a></p>
         )}
 
         <div class="actions">
-          <Button href="/cases" variant="primary" label="Bekijk cases" />
-          <Button href="/contact" variant="secondary" label="Vraag een kennismaking aan" />
+          <Button href="/cases/" variant="primary" label="Bekijk cases" />
+          <Button href="/contact/" variant="secondary" label="Vraag een kennismaking aan" />
         </div>
 
         <div class="back">
-          <a class="backlink" href="/expertise">← Terug naar expertise</a>
+          <a class="backlink" href="/expertise/">← Terug naar expertise</a>
         </div>
       </div>
 
@@ -298,7 +322,7 @@ const pricePrefix = item.costs.isStartingAt === false ? "" : "Vanaf ";
             {expertiseItems
               .filter((x) => x.slug !== item.slug)
               .map((x) => (
-                <a class="side-link" href={`/expertise/${x.slug}`}>
+                <a class="side-link" href={`/expertise/${x.slug}/`}>
                   {x.title}
                 </a>
               ))}

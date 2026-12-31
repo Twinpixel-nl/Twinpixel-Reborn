@@ -14,7 +14,6 @@ image:
   src: "/uploads/1ejajcukhrrbhgqkwpwxqeajyz_chm2qalvyrearkw-pwl8cavrtz3mbdywm36ox8mcb_fvbh4uzp_zrxkddyy_ovqwlcfgwqzvibhb_n_w.jpg"
   alt: "Abstract beeld dat focus en strategische richting in webdesign symboliseert"
 
-ogImage: "/uploads/og/website-weinig-klanten-focus.png"
 
 category: "Webdesign"
 

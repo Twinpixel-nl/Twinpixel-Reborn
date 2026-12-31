@@ -19,16 +19,16 @@ const {
   canonical = null,
   type = "website",
   article = null,
+  breadcrumb = null,
   schema = null
 } = Astro.props;
 
 const siteName = "TwinPixel";
 const origin = new URL(Astro.site ?? Astro.url.origin).origin;
 
-// Forceer lowercase in de URL voor SEO consistentie
-const canonicalURL = canonical
-  ? new URL(canonical, origin).toString().toLowerCase()
-  : new URL(Astro.url.pathname, origin).toString().toLowerCase();
+// Use the same directory URLs as the sitemap, including on preview builds.
+const path = new URL(canonical ?? Astro.url.pathname, origin).pathname;
+const canonicalURL = new URL(path.endsWith("/") ? path : path + "/", origin).href;
 
 const fullTitle = title.toLowerCase().includes(siteName.toLowerCase())
   ? title
@@ -54,16 +54,18 @@ const modifiedISO = toISO(article?.modifiedTime);
 // Centrale bedrijfsgegevens
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${origin}#organization`,
+  "@type": "LocalBusiness",
+  "@id": `${origin}/#organization`,
   name: "TwinPixel",
-  url: origin,
-  image: ogImageAbs,
+  url: origin + "/",
+  logo: origin + "/favicon/android-chrome-512x512.png",
+  image: origin + "/og.png",
+  hasMap: "https://maps.app.goo.gl/XJkGA7g8TkB1aJTA6",
   email: "info@twinpixel.nl",
   priceRange: "€€",
   telephone: "+31682579179",
   sameAs: [socials.facebook, socials.instagram, socials.linkedin],
-  serviceType: ["Webdesign", "Webdevelopment", "SEO", "Maatwerk tools"],
+  knowsAbout: ["Webdesign", "Webdevelopment", "SEO", "Maatwerk tools"],
   areaServed: [
     { "@type": "City", name: "Wageningen" },
     { "@type": "City", name: "Ede" },
@@ -74,6 +76,8 @@ const organizationSchema = {
   ],
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Oude Diedenweg 16",
+    postalCode: "6704 AD",
     addressLocality: "Wageningen",
     addressRegion: "Gelderland",
     addressCountry: "NL"
@@ -84,6 +88,35 @@ const organizationSchema = {
     longitude: geo.longitude
   }
 };
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": origin + "/#website",
+  url: origin + "/",
+  name: siteName,
+  inLanguage: "nl-NL",
+  publisher: { "@id": organizationSchema["@id"] },
+};
+const sections = { cases: "Cases", expertise: "Expertise", insights: "Insights" };
+const [section, child] = path.split("/").filter(Boolean);
+const trail = [
+  { name: "Home", item: origin + "/" },
+  ...(child && sections[section] ? [{ name: sections[section], item: origin + "/" + section + "/" }] : []),
+  { name: breadcrumb ?? title.split(" | ")[0], item: canonicalURL },
+];
+const breadcrumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map((entry, index) => ({
+    "@type": "ListItem", position: index + 1, ...entry,
+  })),
+};
+const structuredData = [
+  organizationSchema, website,
+  ...(section ? [breadcrumbs] : []),
+  ...([schema].flat().filter(Boolean)),
+];
 ---
 
 <!doctype html>
@@ -97,12 +130,14 @@ const organizationSchema = {
     <meta name="author" content="TwinPixel" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#0A2CCA" />
-    <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow"} />
-    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content={noindex ? "noindex,follow" : "index,follow,max-image-preview:large"} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    <link rel="sitemap" href="/sitemap-index.xml" type="application/xml" />
 
     <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-chrome-192x192.png" />
     <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
@@ -137,15 +172,10 @@ const organizationSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageAbs} />
 
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(organizationSchema)}
-    />
-
-    {schema && (
+    {!noindex && (
       <script
         type="application/ld+json"
-        set:html={JSON.stringify(schema)}
+        set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
       />
     )}
   </head>

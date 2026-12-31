@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
+import { insightImage } from "../lib/insight-images";
 import { getCollection } from "astro:content";
 
 const all = await getCollection("insights", ({ data }) => !data.draft);
@@ -13,20 +14,21 @@ const formatDate = (d) =>
 ---
 
 <BaseLayout
-  title="Insights | TwinPixel"
-  description="Inzichten over webdesign, conversie, SEO en techniek — geschreven door TwinPixel."
+  breadcrumb="Insights"
+  title="Artikelen over webdesign, SEO en conversie | TwinPixel"
+  description="Lees hoe je een website plant, beter vindbaar maakt en test. Met praktische voorbeelden van TwinPixel over kosten, webdesign, SEO en conversie."
 >
   <section class="hero">
     <div class="container">
       <p class="kicker fade-item" style="animation-delay: 0.1s">Insights</p>
       <h1 class="h1 fade-item" style="animation-delay: 0.2s">Inzichten over webdesign, SEO en conversie.</h1>
       <p class="lead fade-item" style="animation-delay: 0.3s">
-       We schrijven over keuzes die sites beter laten presteren. Conversie, SEO, design-altijd praktisch en onderbouwd.
+       Hoe kies je een CMS, verbeter je een contactformulier of behoud je je vindbaarheid bij een nieuwe website?
       </p>
 
       <div class="actions">
-        <Button href="/contact" variant="primary" label="Vraag een kennismaking aan" />
-        <Button href="/cases" variant="secondary" label="Bekijk cases" />
+        <Button href="/contact/" variant="primary" label="Vraag een kennismaking aan" />
+        <Button href="/cases/" variant="secondary" label="Bekijk cases" />
       </div>
     </div>
   </section>
@@ -34,13 +36,19 @@ const formatDate = (d) =>
   <section class="section">
     <div class="container">
       <div class="grid" >
-{insights.map((post) => (
-  <a class="card" href={`/insights/${post.slug}`}>
+{insights.map(async (post) => {
+  const image = await insightImage(post.data.image?.src);
+  return (
+  <a class="card" href={`/insights/${post.slug}/`}>
     {post.data.image?.src ? (
       <div class="thumb">
         <img
-          src={post.data.image.src}
-          alt={post.data.image.alt ?? post.data.title}
+          src={image?.src ?? post.data.image.src}
+          srcset={image?.srcset}
+          sizes={image && "(max-width: 980px) calc(100vw - 80px), 310px"}
+          width={image?.width}
+          height={image?.height}
+          alt=""
           loading="lazy"
           decoding="async"
         />
@@ -67,7 +75,8 @@ const formatDate = (d) =>
 
     <div class="more">Lees verder →</div>
   </a>
-))}
+  );
+})}
 
       </div>
     </div>

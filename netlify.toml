@@ -6,6 +6,10 @@
   NODE_VERSION = "20"
   NPM_FLAGS = "--include=dev"
 
+# Check the actual static output before publishing a PR preview.
+[context.deploy-preview]
+  command = "npm ci && npm run build && npm run check:seo"
+
 # --- Redirects ---
 
 # www -> non-www
@@ -15,8 +19,47 @@
   status = 301
   force = true
 
+# Moved article, still crawled under the old blog URL.
+[[redirects]]
+  from = "/blog/wat-maakt-een-website-betrouwbaar-design-signalen-die-klanten-overtuigen.html"
+  to = "/insights/waarom-bezoekers-binnen-5-seconden-afhaken-en-wat-je-mist/"
+  status = 301
 
+# Alternate paths requested by visitors and crawlers.
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
 
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/insights/"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/over-ons/"
+  status = 301
+
+[[redirects]]
+  from = "/vacatures"
+  to = "/werken-bij/"
+  status = 301
+
+[[redirects]]
+  from = "/werkenbij"
+  to = "/werken-bij/"
+  status = 301
+
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/favicon/favicon.ico"
+  status = 301
 
 # Decap CMS admin (SPA-ish route)
 [[redirects]]
@@ -27,6 +70,7 @@
 [[headers]]
   for = "/admin/*"
   [headers.values]
+    X-Robots-Tag = "noindex"
     Content-Security-Policy = """
       default-src 'self' blob: data:;
       script-src 'self' 'unsafe-eval' 'unsafe-inline' https://unpkg.com https://identity.netlify.com;
@@ -53,8 +97,13 @@
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
 
+[[headers]]
+  for = "/content-agent/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # --- Long cache voor Astro hashed assets ---
 [[headers]]
-  for = "/assets/*"
+  for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

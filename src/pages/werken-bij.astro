@@ -6,7 +6,7 @@ const title = "Werken bij TwinPixel | Bouw mee aan websites en webapplicaties";
 const description =
   "Werken bij TwinPixel? We staan open voor mensen die willen bouwen, meedenken en verantwoordelijkheid pakken. Bekijk hoe we werken en wanneer contact logisch is.";
 
-const siteUrl = "https://twinpixel.nl";
+const siteUrl = new URL(Astro.site ?? Astro.url.origin).origin;
 
 const faqs = [
   {
@@ -40,14 +40,14 @@ const faqs = [
       "@type": "WebPage",
       name: title,
       description,
-      url: `${siteUrl}/werken-bij`,
+      url: `${siteUrl}/werken-bij/`,
       isPartOf: {
-        "@id": `${siteUrl}#organization`,
+        "@id": `${siteUrl}/#website`,
       },
     })}
   />
 
-  <main class="page">
+  <div class="page">
     <header class="hero-section">
       <div class="hero-content">
         <div class="hero-text">
@@ -66,8 +66,8 @@ const faqs = [
           </div>
 
           <div class="hero-actions">
-            <Button href="/contact" variant="primary" label="Kom in contact" />
-            <a href="/over-ons" class="text-link">Meer over TwinPixel</a>
+            <Button href="/contact/" variant="primary" label="Kom in contact" />
+            <a href="/over-ons/" class="text-link">Meer over TwinPixel</a>
           </div>
         </div>
 
@@ -235,12 +235,12 @@ const faqs = [
         </p>
 
         <div class="cta-actions">
-          <Button href="/contact" variant="primary" label="Kom in contact" />
+          <Button href="/contact/" variant="primary" label="Kom in contact" />
           <a class="cta-link" href="mailto:info@twinpixel.nl">Mail direct</a>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 
   <style>
     .page {

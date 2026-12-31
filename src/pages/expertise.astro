@@ -5,17 +5,18 @@ import { expertiseItems } from "../data/expertise";
 ---
 
 <BaseLayout
-  title="Twinpixel | Expertise"
-  description="Drie kerngebieden. Kies je expertise en bekijk aanpak, deliverables en resultaat."
+  breadcrumb="Expertise"
+  title="Webdesign, branding en webapplicaties | TwinPixel"
+  description="Vergelijk de diensten van TwinPixel in Wageningen. Bekijk de aanpak en prijzen voor een huisstijl, bedrijfswebsite, webapplicatie of rekentool."
 >
   <!-- Hero Section -->
   <section class="hero">
     <div class="container hero-inner">
       <p class="kicker fade-item" style="animation-delay: 0.1s">Onze Expertise</p>
-      <h1 class="h1 fade-item" style="animation-delay: 0.2s">Drie routes naar succes</h1>
+      <h1 class="h1 fade-item" style="animation-delay: 0.2s">Branding, websites en webapps</h1>
       <p class="lead fade-item" style="animation-delay: 0.3s">
-        We bouwen websites die werken. Kies één of combineer meerdere expertises
-        voor een complete digitale oplossing. Branding als fundament, websites als kracht.
+        Van een eerste huisstijl tot een website of een rekentool voor je organisatie.
+        Bekijk per dienst hoe we werken, wat je krijgt en wat het kost.
       </p>
     </div>
   </section>
@@ -34,14 +35,14 @@ import { expertiseItems } from "../data/expertise";
         {expertiseItems.map((item) => (
           <a
             class="expertise-card"
-            href={`/expertise/${item.slug}`}
+            href={`/expertise/${item.slug}/`}
             style={`--accent: ${item.accent};`}
             aria-label={`Bekijk ${item.title} expertise`}
           >
             <div class="card-header">
-              <div class="card-badge" style={`background: ${item.accent}20; color: ${item.accent};`}>
+              <h2 class="card-badge" style={`background: ${item.accent}20; color: ${item.accent};`}>
                 {item.title}
-              </div>
+              </h2>
               <div class="card-icon" style={`background: ${item.accent}15;`}>
                 <div class="icon-placeholder" style={`background: ${item.accent};`}></div>
               </div>
@@ -52,7 +53,7 @@ import { expertiseItems } from "../data/expertise";
 
               <div class="card-features">
                 <div class="feature-group">
-                  <h4 class="feature-title">Wat je krijgt</h4>
+                  <h3 class="feature-title">Wat je krijgt</h3>
                   <ul class="feature-list">
                     {item.whatYouGet.slice(0, 2).map((feature) => (
                       <li>{feature}</li>
@@ -61,7 +62,7 @@ import { expertiseItems } from "../data/expertise";
                 </div>
 
                 <div class="feature-group">
-                  <h4 class="feature-title">Aanpak</h4>
+                  <h3 class="feature-title">Aanpak</h3>
                   <ul class="feature-list numbered">
                     {item.steps.slice(0, 2).map((step) => (
                       <li>
@@ -121,8 +122,8 @@ import { expertiseItems } from "../data/expertise";
           </div>
 
           <div class="maintenance-actions">
-            <Button href="/contact" variant="primary" label="Vraag een kennismaking aan" />
-            <Button href="/contact" variant="secondary" label="Vraag prijsindicatie" />
+            <Button href="/contact/" variant="primary" label="Vraag een kennismaking aan" />
+            <Button href="/contact/" variant="secondary" label="Vraag prijsindicatie" />
           </div>
 
           <p class="maintenance-note">
@@ -283,6 +284,7 @@ import { expertiseItems } from "../data/expertise";
   }
 
   .card-badge {
+    margin: 0;
     padding: 8px 16px;
     border-radius: 20px;
     font-size: 14px;

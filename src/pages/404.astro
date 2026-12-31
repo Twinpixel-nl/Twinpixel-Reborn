@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+---
+
+<BaseLayout title="Pagina niet gevonden" description="Deze pagina bestaat niet of is verplaatst." noindex>
+  <section class="container">
+    <p>404</p>
+    <h1>Pagina niet gevonden</h1>
+    <p>De link klopt niet meer. Verder kijken bij TwinPixel?</p>
+    <div>
+      <Button href="/" label="Naar de homepage" />
+      <Button href="/cases/" variant="secondary" label="Bekijk ons werk" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  section { padding-block: clamp(9rem, 18vw, 14rem); }
+  h1 { font-size: clamp(2rem, 6vw, 4rem); margin-block: 1rem; line-height: 1.12; }
+  p { color: var(--muted); }
+  div { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+</style>

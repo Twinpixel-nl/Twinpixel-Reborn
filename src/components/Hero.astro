@@ -17,19 +17,20 @@ import BureauFoto from "../assets/person/webdesign-wageningen-twinpixel.webp";
 
   <div class="container wrap">
     <div class="left">
-      <p class="kicker">Webdesign bureau Wageningen</p>
+      <p class="kicker">Webdesignbureau in Wageningen</p>
 
       <h1 class="h1 pop">
         High-end webdesign in Wageningen<span class="dot">.</span>
       </h1>
 
       <p class="lead">
-        Wij zijn Twan en Emma. Vanuit Wageningen ontwerpen en bouwen we snelle websites voor ondernemers
-        en organisaties die online sterker voor de dag willen komen. Van eerste idee tot livegang werk je direct met ons.
+        Wil je een website laten maken in Wageningen? Wij zijn Twan en Emma van TwinPixel.
+        We ontwerpen en bouwen websites en webapps voor ondernemers en organisaties.
+        Van idee tot livegang werk je direct met ons.
       </p>
 
       <div class="cta">
-        <Button href="/contact" variant="primary" label="Vraag een kennismaking aan" />
+        <Button href="/contact/" variant="primary" label="Vraag een kennismaking aan" />
         <Button href="#cases" variant="secondary" label="Bekijk ons werk" />
       </div>
 
@@ -48,8 +49,8 @@ import BureauFoto from "../assets/person/webdesign-wageningen-twinpixel.webp";
           <!-- De foto -->
 <Image 
   src={BureauFoto}
-  widths={[400, 480, 560, 720]}
-  sizes="(max-width: 1024px) 80vw, 440px"
+  widths={[380, 440, 760, 880]}
+  sizes="(max-width: 428px) calc(100vw - 48px), (max-width: 1024px) 380px, 440px"
   alt="Twan en Emma van TwinPixel aan het werk in Wageningen"
   class="hero-img"
   loading="eager"
@@ -135,8 +136,7 @@ import BureauFoto from "../assets/person/webdesign-wageningen-twinpixel.webp";
   /* ===== AFBEELDING STYLING (RECHTS) ===== */
   .right {
     position: relative;
-    animation: slideInUp 1s ease-out forwards;
-    animation-delay: 0.4s;
+    animation: slideInUp 0.65s ease-out forwards;
     opacity: 0;
     display: flex;
     justify-content: flex-end; /* Houdt image aan de rechterkant */
@@ -250,6 +250,7 @@ import BureauFoto from "../assets/person/webdesign-wageningen-twinpixel.webp";
   .lead {
     margin: 24px 0 0;
     max-width: 48ch;
+    text-wrap: pretty;
     color: rgba(255,255,255,.6);
     font-size: 18px;
     line-height: 1.7;

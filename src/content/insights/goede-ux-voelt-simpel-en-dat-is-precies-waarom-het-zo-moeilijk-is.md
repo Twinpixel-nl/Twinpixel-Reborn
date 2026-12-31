@@ -13,7 +13,6 @@ image:
   src: "/uploads/yjb1vcge8ywbuyornbi-i6r2pefbw5dhkxq6lqpc0ik1iyztigv1xynwr5sfzokfm5xaetu4ovsdjrgttcm0p66a1bgyidjzpsw4pe_vzak.jpg"
   alt: "Abstracte vormen die de eenvoud en complexiteit van goede UX verbeelden"
 
-ogImage: "/uploads/og/goede-ux-simpel-strategie.png"
 
 category: "UX"
 
