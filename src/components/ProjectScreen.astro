@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+const { project, large = false, loading = "lazy" } = Astro.props;
+---
+<div class:list={["stage", { large }]} style={`--tint:${project.color}`}>
+  <div class="window">
+    {!project.archived && <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>}
+    <Image src={project.image} alt={project.imageAlt} class="shot" loading={loading}
+      fetchpriority={large ? "high" : "auto"}
+      widths={large ? [480, 768, 1080, 1440] : [360, 540, 760, 1080]}
+      sizes={large ? "(max-width: 930px) 86vw, 560px" : "(max-width: 640px) 86vw, (max-width: 1000px) 42vw, 336px"}
+      format="webp" quality={88} />
+  </div>
+  {project.tools && <span class="count">{project.tools.length} tools</span>}
+</div>
+
+<style>
+  .stage {
+    aspect-ratio: 1.55; display:grid; place-items:center; width:100%;
+    container-type:inline-size; position:relative; overflow:hidden;
+    background:var(--tint);
+    background:linear-gradient(132deg,color-mix(in srgb,var(--tint) 48%,white),var(--tint) 65%,color-mix(in srgb,var(--tint) 82%,#293455));
+  }
+  .window {
+    width:88%; overflow:hidden; border-radius:1.6cqw; background:#fff;
+    box-shadow:0 2cqw 6cqw #10172536,0 .4cqw 1cqw #1017251c;
+    transition:transform .36s ease;
+  }
+  .bar {height:3.2cqw; background:#f3f5f8; padding-left:1.6cqw; display:flex; align-items:center; gap:.75cqw;}
+  i {width:.95cqw; height:.95cqw; border-radius:50%; background:#b7bfcc;}
+  .shot {width:100%;height:auto;display:block;aspect-ratio:8/5;object-fit:cover;object-position:top;}
+  .large {border-radius:20px;}
+  .count {position:absolute;bottom:8%;right:9%;color:white;font-size:clamp(11px,3cqw,14px);font-weight:600;background:#103c31;border-radius:20px;padding:5px 12px;}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    :global(a:hover) .window {transform:scale(1.025);}
+  }
+</style>
