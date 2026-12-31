@@ -6,15 +6,15 @@ const projects = [
     width: 120,
     height: 20,
     title: "Eén invoerplek voor SAP",
-    text: "Medewerkers voeren gegevens voor SAP in en werken ze bij in dezelfde app, gebouwd met Microsoft Power Apps.",
+    text: "Met Microsoft Power Apps kunnen medewerkers gegevens voor SAP op één plek invoeren en bijwerken.",
   },
   {
     name: "Tearfund",
     logo: "tearfund",
-    width: 114,
-    height: 36,
+    width: null,
+    height: null,
     title: "Data uit meerdere systemen",
-    text: "Een datawarehouse in Azure bundelt gegevens uit meerdere systemen. Zo werken teams met dezelfde cijfers in hun dashboards en rapportages.",
+    text: "Een datawarehouse in Azure brengt gegevens samen, zodat teams voor hun dashboards en rapportages dezelfde cijfers gebruiken.",
   },
   {
     name: "HSO",
@@ -22,7 +22,7 @@ const projects = [
     width: 74,
     height: 40,
     title: "Wanneer helpt AI?",
-    text: "Een keuzehulp voor consultants die willen weten wanneer Copilot of een AI-agent in Microsoft Dynamics zinvol is voor een klant.",
+    text: "Een keuzehulp laat consultants afwegen wanneer Copilot of een AI-agent in Microsoft Dynamics past bij een klantvraag.",
   },
 ];
 ---
@@ -36,7 +36,11 @@ const projects = [
     {projects.map(({name, logo, width, height, title, text}) => (
       <article class={logo}>
         <div class="brand">
-          <img src={`/logos/${logo}.svg`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
+          {width && height ? (
+            <img src={`/logos/${logo}.svg`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
+          ) : (
+            <span class="organization">{name}</span>
+          )}
         </div>
         <h3>{title}</h3>
         <p>{text}</p>
@@ -68,6 +72,7 @@ const projects = [
   .hso {--glow:#307ee42b;}
   .brand {height:44px;display:flex;align-items:center;margin-bottom:26px;}
   img {display:block;max-width:100%;height:auto;}
+  .organization {color:#f2f7ff;font-size:28px;line-height:1;font-weight:700;letter-spacing:-.03em;}
   .hso img {filter:brightness(0) invert(1);}
   h3 {font-size:clamp(19px,1.65vw,22px);}
   @media(max-width:850px) {
