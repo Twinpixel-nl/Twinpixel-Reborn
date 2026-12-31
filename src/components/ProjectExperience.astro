@@ -11,8 +11,8 @@ const projects = [
   {
     name: "Tearfund",
     logo: "tearfund",
-    width: null,
-    height: null,
+    width: 114,
+    height: 36,
     title: "Data uit meerdere systemen",
     text: "Een datawarehouse in Azure brengt gegevens samen, zodat teams voor hun dashboards en rapportages dezelfde cijfers gebruiken.",
   },
@@ -36,11 +36,7 @@ const projects = [
     {projects.map(({name, logo, width, height, title, text}) => (
       <article class={logo}>
         <div class="brand">
-          {width && height ? (
-            <img src={`/logos/${logo}.svg`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
-          ) : (
-            <span class="organization">{name}</span>
-          )}
+          <img src={`/logos/${logo}.svg`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
         </div>
         <h3>{title}</h3>
         <p>{text}</p>
@@ -72,7 +68,6 @@ const projects = [
   .hso {--glow:#307ee42b;}
   .brand {height:44px;display:flex;align-items:center;margin-bottom:26px;}
   img {display:block;max-width:100%;height:auto;}
-  .organization {color:#f2f7ff;font-size:28px;line-height:1;font-weight:700;letter-spacing:-.03em;}
   .hso img {filter:brightness(0) invert(1);}
   h3 {font-size:clamp(19px,1.65vw,22px);}
   @media(max-width:850px) {
