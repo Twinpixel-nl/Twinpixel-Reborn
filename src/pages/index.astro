@@ -291,11 +291,11 @@ const faqSchema = {
     </div>
 
     <div class="logo-row" aria-label="Logo’s van opdrachtgevers">
-      <div class="logo-item" title="Wageningen University & Research">
-        <img loading="lazy" decoding="async" src="/logos/wur-logo.webp" alt="Wageningen University &amp; Research" class="client-logo" />
+      <div class="logo-item">
+        <img loading="lazy" decoding="async" src="/logos/wur-logo.webp" alt="Wageningen University &amp; Research" class="client-logo client-logo-wur" />
       </div>
 
-      <div class="logo-item" title="Gemeente Wageningen">
+      <div class="logo-item">
         <img loading="lazy" decoding="async" src="/logos/Logo-wageningen.webp" alt="Gemeente Wageningen" class="client-logo client-logo-lg" />
       </div>
     </div>
@@ -674,23 +674,29 @@ const faqSchema = {
   flex: 1;
   display: flex;
   justify-content: center;
-  filter: brightness(0) invert(1);
-  opacity: .8;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.logo-item:hover {opacity:1;}
-
 .client-logo {
+  filter: brightness(0) invert(1);
+  opacity: .8;
   width: auto;
   height: auto;
   max-width: 180px;
   max-height: 50px;
   object-fit: contain;
-  transition: all 0.4s ease;
 }
 
 .client-logo-lg {max-width:215px;max-height:68px;}
+
+@media (hover: hover) {
+  .client-logo:hover { opacity: 1; }
+  /* Lift the original blue and green against the dark section background. */
+  .client-logo-wur:hover { filter: brightness(1.75) contrast(.82); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .client-logo { transition: opacity .25s ease; }
+}
 
 /* FAQ */
 .faq-accordion {
