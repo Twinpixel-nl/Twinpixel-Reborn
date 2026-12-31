@@ -27,7 +27,7 @@ const schema = {
   image: new URL(share.src, Astro.site).href,
   creator: { "@id": new URL("/#organization", Astro.site).href },
   workExample: examples
-    ? examples.map(item => ({"@type":"WebApplication", name:item.label, url:item.url}))
+    ? examples.map(item => ({"@type":"WebApplication", name:item.label, description:item.description, url:item.url}))
     : c.website ? {"@type":c.types.includes("Webapps") ? "WebApplication" : "WebSite",name:c.title,url:c.website} : undefined,
 };
 ---
@@ -40,7 +40,7 @@ const schema = {
         <h1>{c.title}</h1>
         <p class="summary">{c.description}</p>
         {examples ? (
-          <Button href="#projecten" label="Bekijk de vier tools ↓" />
+          <Button href="#projecten" label={`Bekijk alle ${examples.length} tools ↓`} />
         ) : !c.archived ? (
           <a class="external" href={c.website} target="_blank" rel="noopener noreferrer" data-client>
             {c.types.includes("Webapps") ? "Open de rekentool" : "Bezoek de website"} <span aria-hidden="true">↗</span>
@@ -56,14 +56,21 @@ const schema = {
     </div>
     {examples && (
       <section id="projecten">
-        <h2>De vier HR-tools van WUR</h2>
+        <h2>De HR-tools van WUR</h2>
         <div class="examples">
           {examples.map(item => (
-            <a href={item.url} target="_blank" rel="noopener noreferrer" data-client>
-              <Image src={item.image} alt="" widths={[360,560,850,1120]}
+            <article id={item.id} class="tool">
+              <Image src={item.image} alt={item.alt} widths={[360,560,850,1120]}
                 sizes="(max-width:640px) 90vw, (max-width:1000px) 45vw, 560px" format="webp" loading="lazy" />
-              <span>{item.label} <span aria-hidden="true">↗</span></span>
-            </a>
+              <div>
+                <h3>{item.label}</h3>
+                <p>{item.description}</p>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" data-client
+                  aria-label={`Open de tool voor ${item.label} in een nieuw tabblad`}>
+                  Open de tool <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
           ))}
         </div>
       </section>
@@ -99,9 +106,17 @@ const schema = {
   .story p {margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.75;color:#c7d0e0;max-width:64ch;text-wrap:pretty;}
   #projecten {border-top:1px solid var(--stroke);padding-top:clamp(28px,4vw,52px);}
   .examples {display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 56px;}
-  .examples a {background:#131e34;border:1px solid var(--stroke);border-radius:16px;overflow:hidden;}
-  .examples img {width:100%;height:auto;display:block;}
-  .examples a>span {display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:12px;font-weight:600;}
+  .tool {background:#131e34;border:1px solid var(--stroke);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;}
+  .tool img {width:100%;height:auto;display:block;}
+  .tool>div {display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(20px,2.4vw,32px);}
+  .tool h3 {margin:0;font-size:clamp(21px,2vw,26px);letter-spacing:-.03em;}
+  .tool p {margin:12px 0 22px;line-height:1.6;color:#c7d0e0;text-wrap:pretty;}
+  .tool a {margin-top:auto;font-size:15px;font-weight:600;}
+  .tool a::after {content:"";position:absolute;inset:0;}
+  .tool:hover,.tool:focus-within,.tool:target {border-color:#78b5ff;}
+  @media(min-width:641px){
+    .tool:first-child:nth-last-child(odd) {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;}
+  }
   .cta,nav {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
   .cta {margin-top:24px;background:linear-gradient(120deg,#1c2546,#10233e);border:1px solid var(--stroke);border-radius:20px;padding:clamp(22px,4vw,46px);}
   .cta h2 {margin-bottom:14px;}
